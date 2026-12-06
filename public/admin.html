@@ -1,3 +1,451 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin BK — Cyber Smart Run</title><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/admin.css"></head><body><header class="admin-top"><a href="/" class="logo">C<span>.</span> CYBER SMART RUN</a><span>PORTAL PENDAMPING BK</span></header><main class="admin-wrap">
-<section id="loginPanel" class="login-card"><p class="eyebrow">RESTRICTED ACCESS</p><h1>ADMIN BK LOGIN</h1><p>Masuk untuk melihat hasil permainan, jawaban kuis, dan refleksi siswa.</p><form id="loginForm"><label>Username</label><input id="username" autocomplete="username" required><label>Password</label><input id="password" type="password" autocomplete="current-password" required><button class="yellow-btn">MASUK KE DASHBOARD →</button><p id="loginError" class="error"></p></form><a class="back-link" href="/">← Kembali ke website</a></section>
-<section id="dashboard" class="hidden"><div class="dash-heading"><div><p class="eyebrow">CYBER SMART DATA CENTER</p><h1>HASIL PERMAINAN SISWA</h1><p>Pantau skor, koin, hasil kuis, dan refleksi sebagai bahan pendampingan BK.</p></div><button id="logoutBtn" class="logout-btn">LOGOUT ↗</button></div><div class="stats"><article><small>TOTAL PEMAIN</small><b id="totalStudents">0</b></article><article><small>TOTAL MYSTERY BOX</small><b id="totalBoxes">0</b></article><article><small>RATA-RATA SKOR</small><b id="averageScore">0</b></article><article><small>JAWABAN BENAR</small><b id="totalCorrect">0</b></article></div><div class="data-card"><div class="table-heading"><h2>DATA PERMAINAN</h2><input id="searchInput" placeholder="Cari nama / sekolah..."></div><div class="table-scroll"><table><thead><tr><th>PEMAIN</th><th>SEKOLAH / KELAS</th><th>SKOR</th><th>KOIN</th><th>BOX</th><th>DETAIL</th></tr></thead><tbody id="submissionRows"><tr><td colspan="6">Memuat data...</td></tr></tbody></table></div></div><section id="detailPanel" class="detail-card hidden"><div class="detail-head"><div><p class="eyebrow">STUDENT REPORT</p><h2 id="detailName">Detail Siswa</h2><p id="detailMeta"></p></div><button id="closeDetail">TUTUP ✕</button></div><div id="detailAnswers"></div><div class="reflection-results"><h3>REFLEKSI SISWA</h3><div id="detailReflections"></div></div></section></section></main><script src="/js/admin.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.svg">
+  <title>Admin BK - CYBER SMART RUN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'comic-yellow': '#FFD52A',
+            'on-comic-yellow': '#101B35',
+            'electric-blue': '#1677FF',
+            'comic-red': '#F04438',
+            'deep-navy': '#101B35',
+            'cyan-accent': '#24D8E8',
+            'light-cream': '#FFF8E8',
+            'arcade-blue': '#1478FF',
+            'arcade-navy': '#101638',
+            'arcade-red': '#F04444',
+            'arcade-yellow': '#FFD43B',
+            'arcade-light-blue': '#BCE6FF',
+            'arcade-black': '#151515',
+            'light-primary': '#0059C7',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#D9E2FF',
+            'light-on-primary-container': '#001A43',
+            'light-secondary': '#FFD52A',
+            'light-on-secondary': '#101B35',
+            'light-secondary-container': '#FFF0C7',
+            'light-on-secondary-container': '#231B00',
+            'light-tertiary': '#BA1A17',
+            'light-on-tertiary': '#FFFFFF',
+            'light-surface': '#FFF8E8',
+            'light-on-surface': '#101B35',
+            'light-surface-variant': '#FFFFFF',
+            'light-on-surface-variant': '#25304B',
+            'light-outline': '#101B35',
+            'dark-primary': '#528DFF',
+            'dark-on-primary': '#001A43',
+            'dark-surface': '#101B35',
+            'dark-on-surface': '#FFFFFF',
+            'dark-surface-variant': '#25304B',
+            'dark-on-surface-variant': '#DAE2FF',
+            'dark-outline': '#FFD52A',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '64px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Bricolage Grotesque"', 'sans-serif'],
+            'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+            'title': ['"Rubik"', 'sans-serif'],
+            'body': ['"Rubik"', 'sans-serif'],
+            'label': ['"Rubik"', 'sans-serif'],
+            'arcade': ['"Archivo Black"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '800' }],
+            'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '800' }],
+            'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '800' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+            'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+            'arcade-display': ['54px', { lineHeight: '60px', letterSpacing: '0px', fontWeight: '400' }],
+            'arcade-display-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+            'arcade-heading': ['38px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+            'arcade-heading-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'arcade-body': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '240ms',
+            'surface-exit': '150ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'surface-exit': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Rubik:ital,wght@0,400;0,500;0,700;1,700;1,800&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/css/popup.css">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .game-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Bricolage Grotesque", Rubik, sans-serif;
+      font-weight: 800;
+      font-size: clamp(16px, 2.2vw, 22px);
+      letter-spacing: 0.4px;
+      color: #FFFFFF;
+      text-decoration: none;
+      line-height: 1;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      flex: none;
+      display: block;
+      object-fit: contain;
+    }
+    .gt-run {
+      color: #FFD52A;
+      font-style: italic;
+    }
+    .comic-shadow { box-shadow: 4px 4px 0px #101B35; }
+    .comic-shadow-lg { box-shadow: 6px 6px 0px #101B35; }
+    .comic-shadow-xl { box-shadow: 8px 8px 0px #101B35; }
+    .comic-shadow-hover:hover { transform: translate(-1px, -2px); box-shadow: 6px 6px 0px #101B35; }
+    .comic-shadow-hover:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #101B35; }
+    .comic-card-hover:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0px #101B35; }
+    .halftone-dark {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+    }
+    .halftone-light {
+      background-image: radial-gradient(rgba(22, 119, 255, 0.08) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-comic-yellow selection:text-deep-navy">
+  <div class="min-h-screen flex flex-col">
+<!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-deep-navy text-light-on-primary border-b-4 border-deep-navy halftone-dark">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <a href="/" class="game-brand shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-comic-yellow rounded-md">
+          <img class="brand-logo" src="/favicon.svg" alt="Cyber Smart Run" width="36" height="36">
+          <span>CYBER SMART <em class="gt-run">RUN</em></span>
+        </a>
+
+        <div class="inline-flex items-center gap-2 bg-light-primary text-light-on-primary border-2 border-comic-yellow rounded-full px-3.5 py-1.5 shrink-0">
+          <span class="inline-block w-2.5 h-2.5 bg-comic-yellow rounded-full shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-bold uppercase tracking-wider whitespace-nowrap">PORTAL PENDAMPING BK</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="loginPanel" class="flex-1 relative overflow-hidden bg-light-surface halftone-light flex items-center justify-center py-gutter-xl md:py-section">
+      <!-- Subtle Comic City Skyline Silhouette Background -->
+      <div class="absolute inset-x-0 bottom-0 pointer-events-none opacity-15" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-40 md:h-56" preserveAspectRatio="none">
+          <path d="M0 220V130H65V80H130V150H180V45H260V125H310V95H385V160H440V30H535V140H595V75H670V155H730V55H820V135H890V90H965V165H1030V35H1125V120H1195V70H1275V145H1335V60H1440V220H0Z" fill="#101B35"></path>
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-gutter-md md:px-page-margin w-full flex items-center justify-center">
+        <!-- Login Card -->
+        <section class="w-full max-w-xl">
+          <div class="bg-light-surface-variant border-4 border-deep-navy rounded-xl overflow-hidden comic-shadow-xl w-full">
+            <!-- Yellow Comic Accent Strip -->
+            <div class="h-3 bg-comic-yellow border-b-4 border-deep-navy"></div>
+
+            <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+              <!-- Card Header -->
+              <div class="flex flex-col items-start gap-gutter-sm">
+                <span class="inline-flex items-center gap-1.5 bg-light-tertiary text-light-on-tertiary border-2 border-deep-navy rounded-md px-3 py-1 font-label text-label-sm font-bold uppercase tracking-wider comic-shadow">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">lock</span>
+                  <span>RESTRICTED ACCESS</span>
+                </span>
+
+                <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-deep-navy text-balance">
+                  ADMIN BK <span class="text-light-primary">LOGIN</span>
+                </h1>
+
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Masuk untuk melihat hasil permainan, jawaban kuis, dan refleksi siswa.
+                </p>
+              </div>
+
+              <form id="loginForm" autocomplete="off" class="flex flex-col gap-gutter-md">
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg font-bold text-deep-navy">Username</span>
+                  <input id="username" name="username" type="text" autocomplete="off" required placeholder="Masukkan username admin" class="w-full bg-light-surface-variant text-deep-navy font-body text-body-md border-2 border-deep-navy rounded-md px-4 py-3 placeholder:text-light-on-surface-variant/60 focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/30 focus:outline-none">
+                </label>
+
+                <!-- COMPONENT: input-field-text -->
+                <label class="flex flex-col gap-1.5 w-full">
+                  <span class="font-label text-label-lg text-deep-navy">Password</span>
+                  <div class="relative w-full">
+                    <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Masukkan password" class="w-full bg-light-surface-variant text-deep-navy font-body text-body-md border-2 border-deep-navy rounded-md pl-4 pr-12 py-3 placeholder:text-light-on-surface-variant/60 focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/30 focus:outline-none">
+                    <button id="togglePassword" type="button" aria-label="Tampilkan password" aria-pressed="false" class="absolute inset-y-0 right-0 w-12 flex items-center justify-center text-deep-navy hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded-r-md">
+                      <span id="togglePasswordIcon" class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+                    </button>
+                  </div>
+                </label>
+                <p id="loginError" class="font-label text-label-sm text-light-tertiary min-h-[18px]" role="alert"></p>
+
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-comic-yellow text-on-comic-yellow font-label border-2 border-deep-navy rounded-md px-6 py-3.5 comic-shadow comic-shadow-hover transition-transform duration-state-change ease-state-change uppercase tracking-wide mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+                  <span data-design-text-token="label-lg" class="text-label-lg font-bold">MASUK KE DASHBOARD →</span>
+                </button>
+              </form>
+
+              <!-- Back Link -->
+              <div class="pt-gutter-sm border-t-2 border-deep-navy/15 flex items-center justify-between gap-gutter-sm flex-wrap">
+                <a href="/" class="inline-flex items-center gap-1.5 font-label text-label-lg font-bold text-light-primary hover:text-deep-navy transition-colors duration-state-change">
+                  <span>← Kembali ke website</span>
+                </a>
+                <span class="font-label text-label-sm font-bold text-light-on-surface-variant">BK EDITION</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <main id="dashboard" class="hidden flex-1 halftone-light">
+      <!-- DASHBOARD TITLE AREA -->
+      <section class="relative overflow-hidden border-b-4 border-deep-navy bg-light-surface-variant">
+        <!-- Subtle City Skyline Silhouette -->
+        <div class="absolute inset-x-0 bottom-0 pointer-events-none opacity-5" aria-hidden="true">
+          <svg viewBox="0 0 1440 160" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-28 object-cover">
+            <path d="M0 160V90H80V45H160V105H220V25H310V95H380V65H460V115H530V20H620V100H690V55H770V110H840V35H930V95H1010V60H1090V115H1160V25H1250V90H1330V50H1440V160H0Z" fill="#101B35"></path>
+          </svg>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-lg md:py-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col items-start gap-gutter-sm">
+            <span class="inline-block bg-light-primary text-light-on-primary border-2 border-deep-navy rounded-md px-3 py-1 font-label text-label-sm font-bold uppercase tracking-wider comic-shadow">
+              CYBER SMART DATA CENTER
+            </span>
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-deep-navy text-balance">
+              HASIL PERMAINAN <span class="text-light-primary">SISWA</span>
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-2xl text-pretty">
+              Pantau skor, koin, hasil kuis, dan refleksi sebagai bahan pendampingan BK.
+            </p>
+          </div>
+
+          <div class="shrink-0 self-start md:self-auto flex flex-wrap items-center gap-gutter-sm">
+            <!-- COMPONENT: button-secondary (Kelola Quiz) -->
+            <a id="manageQuizBtn" href="/admin-quiz.html" class="inline-flex items-center justify-center gap-2 bg-cyan-accent text-deep-navy font-label border-2 border-deep-navy rounded-md px-5 py-3 comic-shadow comic-shadow-hover transition-transform duration-state-change ease-state-change uppercase tracking-wide whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">edit_note</span>
+              <span data-design-text-token="label-lg" class="text-label-lg font-bold">KELOLA QUIZ</span>
+            </a>
+            <!-- COMPONENT: button-primary -->
+            <button id="logoutBtn" type="button" class="inline-flex items-center justify-center gap-2 bg-comic-yellow text-on-comic-yellow font-label border-2 border-deep-navy rounded-md px-5 py-3 comic-shadow comic-shadow-hover transition-transform duration-state-change ease-state-change uppercase tracking-wide whitespace-nowrap">
+              <span data-design-text-token="label-lg" class="text-label-lg font-bold">LOGOUT ↗</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATISTICS CARDS -->
+      <section aria-label="Ringkasan statistik permainan" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pt-gutter-lg md:pt-gutter-xl pb-gutter-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Card 1: TOTAL PEMAIN -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-variant text-deep-navy border-4 border-deep-navy rounded-lg overflow-hidden comic-shadow-lg comic-card-hover transition-transform duration-state-change ease-state-change flex flex-col justify-between">
+            <div class="h-2.5 bg-electric-blue border-b-2 border-deep-navy"></div>
+            <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1 min-w-0">
+                <h2 class="font-label text-label-sm font-bold uppercase tracking-wider text-light-on-surface-variant">TOTAL PEMAIN</h2>
+                <p id="totalStudents" class="font-headline text-headline-lg text-deep-navy tabular-nums">0</p>
+              </div>
+              <div class="w-16 h-16 shrink-0 bg-light-primary-container border-2 border-deep-navy rounded-lg p-1.5 comic-shadow flex items-center justify-center">
+                <img src="/assets/icon-stat-players.svg" alt="Ikon 3D grup pemain siswa" class="w-full h-full object-contain rounded-sm">
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: TOTAL MYSTERY BOX -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-variant text-deep-navy border-4 border-deep-navy rounded-lg overflow-hidden comic-shadow-lg comic-card-hover transition-transform duration-state-change ease-state-change flex flex-col justify-between">
+            <div class="h-2.5 bg-comic-yellow border-b-2 border-deep-navy"></div>
+            <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1 min-w-0">
+                <h2 class="font-label text-label-sm font-bold uppercase tracking-wider text-light-on-surface-variant">TOTAL MYSTERY BOX</h2>
+                <p id="totalBoxes" class="font-headline text-headline-lg text-deep-navy tabular-nums">0</p>
+              </div>
+              <div class="w-16 h-16 shrink-0 bg-light-secondary-container border-2 border-deep-navy rounded-lg p-1.5 comic-shadow flex items-center justify-center">
+                <img src="/assets/icon-stat-mystery-box.svg" alt="Ikon 3D Mystery Box bercahaya" class="w-full h-full object-contain rounded-sm">
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: RATA-RATA SKOR -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-variant text-deep-navy border-4 border-deep-navy rounded-lg overflow-hidden comic-shadow-lg comic-card-hover transition-transform duration-state-change ease-state-change flex flex-col justify-between">
+            <div class="h-2.5 bg-comic-red border-b-2 border-deep-navy"></div>
+            <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1 min-w-0">
+                <h2 class="font-label text-label-sm font-bold uppercase tracking-wider text-light-on-surface-variant">RATA-RATA SKOR</h2>
+                <p id="averageScore" class="font-headline text-headline-lg text-deep-navy tabular-nums">0</p>
+              </div>
+              <div class="w-16 h-16 shrink-0 bg-light-secondary-container border-2 border-deep-navy rounded-lg p-1.5 comic-shadow flex items-center justify-center">
+                <img src="/assets/icon-stat-score-trophy.svg" alt="Ikon 3D piala skor emas" class="w-full h-full object-contain rounded-sm">
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: JAWABAN BENAR -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-variant text-deep-navy border-4 border-deep-navy rounded-lg overflow-hidden comic-shadow-lg comic-card-hover transition-transform duration-state-change ease-state-change flex flex-col justify-between">
+            <div class="h-2.5 bg-cyan-accent border-b-2 border-deep-navy"></div>
+            <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1 min-w-0">
+                <h2 class="font-label text-label-sm font-bold uppercase tracking-wider text-light-on-surface-variant">JAWABAN BENAR</h2>
+                <p id="totalCorrect" class="font-headline text-headline-lg text-deep-navy tabular-nums">0</p>
+              </div>
+              <div class="w-16 h-16 shrink-0 bg-cyan-accent/25 border-2 border-deep-navy rounded-lg p-1.5 comic-shadow flex items-center justify-center">
+                <img src="/assets/icon-stat-correct-shield.svg" alt="Ikon 3D perisai centang hijau" class="w-full h-full object-contain rounded-sm">
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- STUDENT GAME DATA TABLE -->
+      <section class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pb-gutter-xl">
+        <div class="bg-light-surface-variant border-4 border-deep-navy rounded-xl comic-shadow-xl overflow-hidden">
+          <!-- Table Toolbar -->
+          <div class="p-gutter-lg border-b-4 border-deep-navy bg-light-surface flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 bg-comic-yellow text-deep-navy border-2 border-deep-navy rounded-md comic-shadow shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">leaderboard</span>
+              </span>
+              <h2 class="font-headline text-headline-md uppercase text-deep-navy">DATA PERMAINAN</h2>
+            </div>
+
+            <!-- Search Input -->
+            <div class="w-full sm:w-auto flex items-center gap-3">
+              <button id="deleteSelectedBtn" type="button" class="hidden shrink-0 inline-flex items-center gap-1.5 bg-light-tertiary text-light-on-tertiary font-label text-label-sm font-bold uppercase border-2 border-deep-navy rounded-md px-3.5 py-2.5 comic-shadow comic-shadow-hover transition-transform duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
+                <span>HAPUS (<span id="selectedCount">0</span>)</span>
+              </button>
+              <div class="flex-1 sm:flex-none sm:w-80 relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-deep-navy" aria-hidden="true">search</span>
+                <input id="searchInput" type="search" aria-label="Cari nama atau sekolah" placeholder="Cari nama / sekolah..." class="w-full bg-light-surface-variant text-deep-navy font-body text-body-md border-2 border-deep-navy rounded-md pl-10 pr-4 py-2.5 placeholder:text-light-on-surface-variant/60 focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/30 focus:outline-none">
+              </div>
+            </div>
+          </div>
+
+          <!-- Responsive Table Container -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-deep-navy text-light-on-primary border-b-4 border-deep-navy">
+                  <th scope="col" class="py-3.5 px-gutter-md font-label text-label-sm font-bold uppercase tracking-wider">PEMAIN</th>
+                  <th scope="col" class="py-3.5 px-gutter-md font-label text-label-sm font-bold uppercase tracking-wider">SEKOLAH / KELAS</th>
+                  <th scope="col" class="py-3.5 px-gutter-md font-label text-label-sm font-bold uppercase tracking-wider">SKOR</th>
+                  <th scope="col" class="py-3.5 px-gutter-md font-label text-label-sm font-bold uppercase tracking-wider">KOIN</th>
+                  <th scope="col" class="py-3.5 px-gutter-md font-label text-label-sm font-bold uppercase tracking-wider">BOX</th>
+                  <th scope="col" class="py-3.5 px-gutter-md font-label text-label-sm font-bold uppercase tracking-wider text-right">DETAIL</th>
+                  <th scope="col" class="py-3.5 px-gutter-md w-14 text-center">
+                    <span class="inline-flex items-center justify-center gap-2">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
+                      <label class="row-check row-check--head" title="Pilih semua data yang tampil">
+                        <input id="selectAll" type="checkbox" class="row-check__input" aria-label="Pilih semua data yang tampil">
+                        <span class="row-check__box" aria-hidden="true"></span>
+                      </label>
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="submissionRows" class="divide-y-2 divide-deep-navy/15">
+                <tr><td colspan="7" class="py-gutter-xl px-gutter-md text-center font-body text-body-md text-light-on-surface-variant">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- DETAIL SISWA (diisi oleh admin.js) -->
+      <section id="detailPanel" class="hidden max-w-7xl mx-auto px-gutter-md md:px-page-margin pb-section">
+        <div class="bg-light-surface-variant border-4 border-deep-navy rounded-xl comic-shadow-xl overflow-hidden">
+          <div class="h-3 bg-comic-yellow border-b-4 border-deep-navy"></div>
+          <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm min-w-0">
+                <span class="self-start inline-block bg-light-primary text-light-on-primary border-2 border-deep-navy rounded-md px-3 py-1 font-label text-label-sm uppercase tracking-wider comic-shadow">STUDENT REPORT</span>
+                <h2 id="detailName" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-deep-navy break-words">Detail Siswa</h2>
+                <p id="detailMeta" class="font-body text-body-md text-light-on-surface-variant text-pretty"></p>
+              </div>
+              <button id="closeDetail" type="button" class="shrink-0 inline-flex items-center justify-center gap-2 bg-light-surface-variant text-deep-navy font-label text-label-lg border-2 border-deep-navy rounded-md px-5 py-2.5 comic-shadow comic-shadow-hover transition-transform duration-state-change uppercase">TUTUP ✕</button>
+            </div>
+            <div id="detailAnswers" class="flex flex-col gap-gutter-md"></div>
+            <div class="pt-gutter-md border-t-4 border-deep-navy/15 flex flex-col gap-gutter-md">
+              <h3 class="font-headline text-headline-md uppercase text-deep-navy">REFLEKSI <span class="text-light-primary">SISWA</span></h3>
+              <div id="detailReflections" class="flex flex-col gap-gutter-md"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var input = document.getElementById('password');
+      var btn = document.getElementById('togglePassword');
+      var icon = document.getElementById('togglePasswordIcon');
+      if (!input || !btn || !icon) return;
+      btn.addEventListener('click', function () {
+        var show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        icon.textContent = show ? 'visibility_off' : 'visibility';
+        btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+        btn.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+      });
+    })();
+  </script>
+  <script src="/js/popup.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,98 +1,714 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#3420a8">
-  <title>Cyber Smart — Bijak Bermedia Sosial</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.svg">
+  <title>Cyber Smart - Bijak Bermedia Sosial</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'comic-yellow': '#FFD52A',
+            'on-comic-yellow': '#101B35',
+            'electric-blue': '#1677FF',
+            'comic-red': '#F04438',
+            'deep-navy': '#101B35',
+            'cyan-accent': '#24D8E8',
+            'light-cream': '#FFF8E8',
+            'arcade-blue': '#1478FF',
+            'arcade-navy': '#101638',
+            'arcade-red': '#F04444',
+            'arcade-yellow': '#FFD43B',
+            'arcade-light-blue': '#BCE6FF',
+            'arcade-black': '#151515',
+            'light-primary': '#0059C7',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#D9E2FF',
+            'light-on-primary-container': '#001A43',
+            'light-secondary': '#FFD52A',
+            'light-on-secondary': '#101B35',
+            'light-secondary-container': '#FFF0C7',
+            'light-on-secondary-container': '#231B00',
+            'light-tertiary': '#BA1A17',
+            'light-on-tertiary': '#FFFFFF',
+            'light-surface': '#FFF8E8',
+            'light-on-surface': '#101B35',
+            'light-surface-variant': '#FFFFFF',
+            'light-on-surface-variant': '#25304B',
+            'light-outline': '#101B35',
+            'dark-primary': '#528DFF',
+            'dark-on-primary': '#001A43',
+            'dark-surface': '#101B35',
+            'dark-on-surface': '#FFFFFF',
+            'dark-surface-variant': '#25304B',
+            'dark-on-surface-variant': '#DAE2FF',
+            'dark-outline': '#FFD52A',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '64px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Bricolage Grotesque"', 'sans-serif'],
+            'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+            'title': ['"Rubik"', 'sans-serif'],
+            'body': ['"Rubik"', 'sans-serif'],
+            'label': ['"Rubik"', 'sans-serif'],
+            'arcade': ['"Archivo Black"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '800' }],
+            'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '800' }],
+            'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '800' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+            'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+            'arcade-display': ['54px', { lineHeight: '60px', letterSpacing: '0px', fontWeight: '400' }],
+            'arcade-display-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+            'arcade-heading': ['38px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+            'arcade-heading-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'arcade-body': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '240ms',
+            'surface-exit': '150ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'surface-exit': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Rubik:ital,wght@0,400;0,500;0,700;1,700;1,800&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/css/popup.css">
+  <style>
+    html {
+      scroll-padding-top: 84px;
+    }
+
+    #beranda,
+    #tentang,
+    #fitur,
+    #manfaat,
+    #cara-bermain,
+    #daftar {
+      scroll-margin-top: -27px;
+    }
+
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .game-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Bricolage Grotesque", Rubik, sans-serif;
+      font-weight: 800;
+      font-size: clamp(16px, 2.2vw, 22px);
+      letter-spacing: 0.4px;
+      color: #FFFFFF;
+      text-decoration: none;
+      line-height: 1;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      flex: none;
+      display: block;
+      object-fit: contain;
+    }
+    .gt-run {
+      color: #FFD52A;
+      font-style: italic;
+    }
+    .comic-shadow { box-shadow: 4px 4px 0px #101B35; }
+    .comic-shadow-lg { box-shadow: 6px 6px 0px #101B35; }
+    .comic-shadow-xl { box-shadow: 8px 8px 0px #101B35; }
+    .comic-shadow-yellow { box-shadow: 6px 6px 0px #FFD52A; }
+    .comic-shadow-hover:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #101B35; }
+    .comic-shadow-hover:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #101B35; }
+    .comic-card-hover:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0px #101B35; }
+    .comic-text-shadow { text-shadow: 3px 3px 0px #101B35, -1px -1px 0px #101B35, 1px -1px 0px #101B35, -1px 1px 0px #101B35; }
+    .halftone-dark {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+    }
+    .halftone-light {
+      background-image: radial-gradient(rgba(16, 27, 53, 0.08) 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+    }
+    .halftone-blue {
+      background-image: radial-gradient(rgba(36, 216, 232, 0.18) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+    }
+    .comic-speech-tail::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 20px;
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 10px solid #101B35;
+    }
+    .comic-speech-tail-right::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      right: 20px;
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 10px solid #101B35;
+    }
+  </style>
 </head>
-<body>
-  <header class="navbar">
-    <a class="brand" href="/" aria-label="Cyber Smart"><span class="brand-mark">C<span>.</span></span></a>
-    <nav><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#cara">Cara Bermain</a><a href="#manfaat">Manfaat</a></nav>
-    <a class="nav-cta" href="/admin">ADMIN BK <span>↗</span></a>
-  </header>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-comic-yellow selection:text-deep-navy">
+  <div class="min-h-screen flex flex-col">
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-deep-navy text-light-on-primary border-b-4 border-deep-navy halftone-dark">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <!-- Logo -->
+        <a class="game-brand shrink-0" href="/">
+          <img class="brand-logo" src="/favicon.svg" alt="Cyber Smart Run" width="36" height="36">
+          <span>CYBER SMART <em class="gt-run">RUN</em></span>
+        </a>
 
-  <main>
-    <section class="hero" id="beranda">
-      <div class="hero-stars" aria-hidden="true">✦　　♧　　 ✧　　✦</div>
-      <div class="hero-copy">
-        <p class="eyebrow">LET'S PLAY & LEARN</p>
-        <h1>CYBER SMART<br><span>RUN</span><br>BIJAK BERMEDIA SOSIAL!</h1>
-        <p class="hero-desc">Jadilah karakter dalam endless runner berbasis kamera. Hindari rintangan, kumpulkan koin dan Mystery Box, lalu uji pengetahuanmu tentang bermedia sosial dengan bijak.</p>
-        <a class="btn btn-yellow" href="#mulai">MULAI PETUALANGAN <span>➜</span></a>
-        <div class="hero-note"><span class="live-dot"></span> GAME EDUKASI BERBASIS GERAKAN TANGAN</div>
-      </div>
-      <div class="hero-art">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
-        <div class="mascot" aria-label="Maskot Cyber Smart">
-          <div class="mascot-ear left"></div><div class="mascot-ear right"></div>
-          <div class="mascot-head"><div class="eye eye-left"></div><div class="eye eye-right"></div><div class="mouth"></div><div class="teeth">✦</div></div>
-          <div class="mascot-body"></div><div class="mascot-arm"></div>
-          <div class="mascot-leg leg-left"></div><div class="mascot-leg leg-right"></div>
-          <div class="mascot-shoe shoe-left"></div><div class="mascot-shoe shoe-right"></div>
+        <!-- Desktop Nav -->
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#beranda" class="font-label text-label-lg text-comic-yellow border-b-4 border-comic-yellow pb-1">
+            Beranda
+          </a>
+          <a href="#tentang" class="font-label text-label-lg text-light-on-primary hover:text-comic-yellow transition-colors duration-state-change">
+            Tentang
+          </a>
+          <a href="#cara-bermain" class="font-label text-label-lg text-light-on-primary hover:text-comic-yellow transition-colors duration-state-change">
+            Cara Bermain
+          </a>
+          <a href="#manfaat" class="font-label text-label-lg text-light-on-primary hover:text-comic-yellow transition-colors duration-state-change">
+            Manfaat
+          </a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="/admin" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-1.5 bg-comic-yellow text-on-comic-yellow font-label border-2 border-deep-navy rounded-full px-3.5 md:px-5 py-2 comic-shadow comic-shadow-hover transition-transform duration-state-change ease-state-change uppercase whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shield_person</span>
+            <span data-design-text-token="label-lg" class="text-label-lg font-bold whitespace-nowrap">ADMIN BK</span>
+          </a>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 bg-light-primary text-light-on-primary border-2 border-comic-yellow rounded-md shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
         </div>
-        <div class="hero-platform"></div>
-        <div class="floating-tag tag-one">✦ PLAY SMART</div><div class="floating-tag tag-two">BE KIND ONLINE ♡</div>
       </div>
-      <div class="hero-bottom"><span>01 / 04</span><div class="dots"><i></i><i></i><i></i><i></i></div><span>SCROLL TO EXPLORE ↓</span></div>
-    </section>
 
-    <section class="intro-wrap" id="tentang">
-      <div class="intro-card">
-        <div class="mini-mascot"><div class="mini-head">●‿●</div><div class="mini-body"></div></div>
-        <div class="intro-content"><p class="eyebrow pink">CYBER SMART PROJECT</p><h2>5 MENIT UNTUK<br>JADI LEBIH BIJAK!</h2><p>Game endless runner selama 5 menit yang mengajak siswa SMP dan SMA belajar tentang privasi, keamanan akun, etika digital, cyberbullying, hoaks, dan jejak digital dengan cara yang menyenangkan.</p><a class="text-link" href="#cara">KENALI PERMAINANNYA <span>→</span></a></div>
-      </div>
-      <aside class="feature-panel">
-        <div class="feature"><span class="feature-icon">📷</span><div><b>Motion Control</b><small>Gerakan telapak tangan mengendalikan jalur permainan tanpa avatar.</small></div></div>
-        <div class="feature"><span class="feature-icon">🎁</span><div><b>Mystery Box Acak</b><small>Jawab kuis pilihan ganda setiap menemukan kotak.</small></div></div>
-        <div class="feature"><span class="feature-icon">🧠</span><div><b>Belajar & Refleksi</b><small>Jawabanmu menjadi bahan pendampingan BK.</small></div></div>
-        <a href="#mulai" class="panel-link">AYO COBA SEKARANG <span>↗</span></a>
-      </aside>
-    </section>
-
-    <section class="services section-light" id="manfaat">
-      <div class="section-heading"><p class="eyebrow">LET'S LEARN TOGETHER</p><h2>APA YANG AKAN<br>KAMU DAPATKAN?</h2><p>Lebih dari sekadar permainan. Ini adalah ruang latihan untuk mengambil keputusan yang baik di dunia digital.</p></div>
-      <div class="service-grid">
-        <article class="service-card"><div class="service-art art-lock">🔐</div><h3>JAGA PRIVASI</h3><p>Kenali data pribadi dan cara melindungi akunmu.</p><span class="service-plus">+</span></article>
-        <article class="service-card"><div class="service-art art-heart">💛</div><h3>JADI TEMAN YANG BAIK</h3><p>Bangun empati dan hentikan perilaku cyberbullying.</p><span class="service-plus">+</span></article>
-        <article class="service-card"><div class="service-art art-brain">💡</div><h3>PIKIR SEBELUM KLIK</h3><p>Periksa informasi dan pahami jejak digital.</p><span class="service-plus">↗</span></article>
-      </div>
-    </section>
-
-    <section class="how-section" id="cara">
-      <div class="how-inner">
-        <div class="how-heading"><p class="eyebrow">LET THE GAME BEGIN</p><h2>HOW IT WORKS?</h2><p>Ikuti langkah sederhana ini sebelum memasuki dunia Cyber Smart.</p></div>
-        <div class="steps">
-          <article><span>01</span><div><b>ISI IDENTITAS</b><p>Masukkan nama dan jenjang kelas agar hasil refleksimu tercatat.</p></div></article>
-          <article><span>02</span><div><b>AKTIFKAN KAMERA</b><p>Izinkan akses webcam dan pastikan satu tangan terlihat jelas di layar.</p></div></article>
-          <article><span>03</span><div><b>HINDARI & KUMPULKAN</b><p>Geser telapak ke kiri/kanan, angkat telapak untuk lompat, dan turunkan telapak untuk slide.</p></div></article>
-          <article><span>04</span><div><b>JAWAB & KIRIM</b><p>Jawab pertanyaan saat Mystery Box terbuka, lihat hasil, lalu isi refleksi.</p></div></article>
+      <!-- Mobile Nav Drawer -->
+      <nav id="mobile-menu" aria-label="Navigasi seluler" class="hidden md:hidden bg-deep-navy border-t-2 border-electric-blue px-gutter-md py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="#beranda" class="font-label text-label-lg text-comic-yellow py-2 border-l-4 border-comic-yellow pl-3">Beranda</a>
+          <a href="#tentang" class="font-label text-label-lg text-light-on-primary py-2 pl-3 hover:text-comic-yellow">Tentang</a>
+          <a href="#cara-bermain" class="font-label text-label-lg text-light-on-primary py-2 pl-3 hover:text-comic-yellow">Cara Bermain</a>
+          <a href="#manfaat" class="font-label text-label-lg text-light-on-primary py-2 pl-3 hover:text-comic-yellow">Manfaat</a>
         </div>
-        <div class="how-mascot">🤖</div>
-      </div>
-    </section>
+      </nav>
+    </header>
 
-    <section class="start-section" id="mulai">
-      <div class="start-card">
-        <div><p class="eyebrow pink">READY PLAYER?</p><h2>SAATNYA JADI<br>CYBER SMART!</h2><p>Siapkan kamera, pastikan pencahayaan cukup, lalu mulai petualanganmu.</p></div>
-        <form id="playerForm" class="player-form">
-          <label for="playerName">Nama pemain</label><input id="playerName" name="playerName" placeholder="Masukkan nama lengkap" required maxlength="80">
-          <label for="schoolName">Asal sekolah <small>(opsional)</small></label><input id="schoolName" name="schoolName" placeholder="Nama sekolah">
-          <label for="grade">Jenjang / kelas</label><select id="grade" name="grade" required><option value="">Pilih kelas</option><option>SMP 7</option><option>SMP 8</option><option>SMP 9</option><option>SMA 10</option><option>SMA 11</option><option>SMA 12</option></select>
-          <button class="btn btn-yellow full" type="submit">MASUK KE GAME <span>➜</span></button>
-          <small class="form-note">Data jawaban digunakan untuk kegiatan edukasi dan pendampingan BK.</small>
-        </form>
-      </div>
-    </section>
-  </main>
+    <main class="flex-1">
+      <!-- HERO SECTION -->
+      <section id="beranda" class="relative overflow-hidden bg-light-primary text-light-on-primary border-b-4 border-deep-navy">
+        <!-- 3D Comic Book City Background -->
+        <div class="absolute inset-0">
+          <img src="/assets/landing-bg-city.svg" alt="Lingkungan kota komik 3D penuh warna dengan gedung pencakar langit, koin emas, dan Mystery Box" class="w-full h-full object-cover object-center">
+          <div class="absolute inset-0 bg-gradient-to-r from-deep-navy/95 via-deep-navy/75 to-deep-navy/35"></div>
+          <div class="absolute inset-0 halftone-blue pointer-events-none"></div>
+        </div>
 
-  <footer><div class="footer-brand"><span class="brand-mark">C<span>.</span></span><b>Stay Smart Online!</b></div><div><p>CYBER SMART — BIJAK BERMEDIA SOSIAL</p><small>Game edukasi interaktif untuk membangun kebiasaan digital yang sehat.</small></div><a href="/admin">Portal Admin BK ↗</a><small class="copyright">© 2026 Cyber Smart Project</small></footer>
+        <div class="relative z-10 max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left Column: Headline & CTA -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm bg-light-tertiary text-light-on-tertiary border-2 border-deep-navy rounded-full px-4 py-1.5 comic-shadow">
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Mode kamera aktif" class="inline-block w-3 h-3 bg-comic-yellow border-2 border-deep-navy rounded-full shrink-0"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm font-bold uppercase tracking-wider">GAME EDUKASI BERBASIS GERAKAN TANGAN</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg uppercase tracking-tight text-light-on-primary comic-text-shadow text-balance">
+              CYBER SMART <span class="text-comic-yellow italic inline-block">RUN</span><br>
+              BIJAK BERMEDIA SOSIAL!
+            </h1>
+
+            <p class="font-body text-body-md md:text-body-lg text-light-primary-container max-w-prose text-pretty bg-deep-navy/75 border-2 border-cyan-accent rounded-lg p-gutter-md comic-shadow">
+              Jadilah karakter dalam endless runner berbasis kamera. Hindari rintangan, kumpulkan koin dan Mystery Box, lalu uji pengetahuanmu tentang bermedia sosial dengan bijak.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <!-- COMPONENT: button-primary -->
+              <a href="#daftar" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 bg-comic-yellow text-on-comic-yellow font-label border-2 border-deep-navy rounded-md px-6 py-3.5 comic-shadow comic-shadow-hover transition-transform duration-state-change ease-state-change uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
+                <span data-design-text-token="label-lg" class="text-label-lg font-bold">MULAI PETUALANGAN →</span>
+              </a>
+
+              <a href="#cara-bermain" class="inline-flex items-center justify-center gap-2 bg-light-surface-variant text-deep-navy font-label text-label-lg font-bold border-2 border-deep-navy rounded-md px-5 py-3.5 comic-shadow comic-shadow-hover transition-transform duration-state-change ease-state-change uppercase">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_circle</span>
+                <span>CARA BERMAIN</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: 3D Mascot & Speech Bubbles -->
+          <div class="lg:col-span-5 relative flex flex-col items-center justify-center">
+            <!-- Top Speech Bubble -->
+            <div class="relative z-20 self-start md:self-center -mb-5 md:-ml-24 bg-comic-yellow text-deep-navy border-4 border-deep-navy rounded-full px-5 py-2.5 comic-shadow comic-speech-tail">
+              <span class="font-headline text-label-lg font-bold uppercase tracking-wide italic">LET&#39;S PLAY SMART!</span>
+            </div>
+
+            <!-- Mascot Comic Frame -->
+            <div class="relative w-full max-w-sm bg-electric-blue border-4 border-deep-navy rounded-xl p-gutter-sm comic-shadow-xl overflow-hidden">
+              <img src="/assets/landing-hero.svg" alt="Dua karakter siswa sekolah Cyber Smart Run berseragam putih-biru berlari bersama dalam gaya komik 3D" class="w-full aspect-square object-cover rounded-lg border-2 border-deep-navy">
+              <!-- Comic Action Burst Badge -->
+              <div class="absolute top-4 right-4 bg-light-tertiary text-light-on-tertiary border-2 border-deep-navy rounded-md px-3 py-1 comic-shadow -rotate-6">
+                <span class="font-headline text-label-sm font-bold uppercase">5 MIN RUN!</span>
+              </div>
+            </div>
+
+            <!-- Bottom Speech Bubble -->
+            <div class="relative z-20 self-end -mt-5 md:mr-4 bg-light-surface-variant text-deep-navy border-4 border-deep-navy rounded-full px-5 py-2.5 comic-shadow comic-speech-tail-right">
+              <span class="font-headline text-label-lg font-bold uppercase tracking-wide text-light-primary">BE KIND ONLINE!</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT / INTRODUCTION SECTION -->
+      <section id="tentang" class="py-gutter-xl md:py-section bg-light-surface halftone-light border-b-4 border-deep-navy">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="bg-light-surface-variant border-4 border-deep-navy rounded-xl p-gutter-lg md:p-gutter-xl comic-shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <!-- Left: Mascot Comic Panel -->
+            <div class="lg:col-span-5 relative flex justify-center">
+              <div class="relative w-full max-w-xs bg-light-surface border-4 border-deep-navy rounded-lg p-gutter-sm comic-shadow-lg">
+                <img src="/assets/landing-intro-students.svg" alt="Ilustrasi 3D dua siswa sekolah Cyber Smart melambai ramah" class="w-full aspect-square object-cover rounded-md border-2 border-deep-navy">
+                <!-- Yellow Starburst Tag -->
+                <div class="absolute -top-4 -left-4 bg-comic-yellow text-deep-navy border-2 border-deep-navy rounded-full w-14 h-14 flex items-center justify-center comic-shadow -rotate-12">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span>
+                </div>
+                <!-- Floating Digital Icon -->
+                <div class="absolute -bottom-4 -right-4 bg-cyan-accent text-deep-navy border-2 border-deep-navy rounded-lg px-3 py-2 comic-shadow flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+                  <span class="font-label text-label-sm font-bold uppercase">SMP &amp; SMA</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Copy & CTA -->
+            <div class="lg:col-span-7 flex flex-col items-start gap-gutter-md">
+              <span class="inline-block bg-light-primary text-light-on-primary border-2 border-deep-navy rounded-md px-3 py-1 font-label text-label-sm font-bold uppercase tracking-wider comic-shadow">
+                CYBER SMART PROJECT
+              </span>
+
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-deep-navy text-balance">
+                5 MENIT UNTUK JADI LEBIH <span class="text-light-primary">BIJAK!</span>
+              </h2>
+
+              <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                Game endless runner selama 5 menit yang mengajak siswa SMP dan SMA belajar tentang privasi, keamanan akun, etika digital, cyberbullying, hoaks, dan jejak digital dengan cara yang menyenangkan.
+              </p>
+
+              <div class="pt-gutter-sm">
+                <!-- COMPONENT: button-primary -->
+                <a href="#fitur" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 bg-comic-yellow text-on-comic-yellow font-label border-2 border-deep-navy rounded-md px-6 py-3.5 comic-shadow comic-shadow-hover transition-transform duration-state-change ease-state-change uppercase tracking-wide">
+                  <span data-design-text-token="label-lg" class="text-label-lg font-bold">KENALI PERMAINANNYA →</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME FEATURES SECTION -->
+      <section id="fitur" class="py-gutter-xl md:py-section bg-light-primary text-light-on-primary border-b-4 border-deep-navy halftone-dark">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div>
+              <span class="inline-block bg-comic-yellow text-deep-navy border-2 border-deep-navy rounded-md px-3 py-1 font-label text-label-sm font-bold uppercase tracking-wider comic-shadow mb-gutter-sm">
+                FITUR UTAMA GAME
+              </span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase comic-text-shadow">
+                AKSI CEPAT, BELAJAR SERU!
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-light-primary-container max-w-md text-pretty">
+              Tiga mekanik inti yang menggabungkan kontrol gerak kamera dengan kuis literasi digital.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Feature Card 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-variant text-light-on-surface border-4 border-deep-navy rounded-lg p-gutter-lg comic-shadow-lg comic-card-hover transition-transform duration-state-change ease-state-change flex flex-col gap-gutter-md">
+              <div class="w-full h-44 bg-light-surface border-2 border-deep-navy rounded-md overflow-hidden flex items-center justify-center">
+                <img src="/assets/icon-motion-hand.svg" alt="Ikon 3D gerakan telapak tangan dengan garis aksi komik" class="w-full h-full object-contain p-2">
+              </div>
+              <header class="flex items-center justify-between gap-2">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg font-bold uppercase text-deep-navy">MOTION CONTROL</h3>
+                <span class="bg-cyan-accent text-deep-navy border-2 border-deep-navy rounded-full px-2.5 py-0.5 font-label text-label-sm font-bold shrink-0">WEBCAM</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Gerakan telapak tangan mengendalikan jalur permainan tanpa avatar.
+              </p>
+            </article>
+
+            <!-- Feature Card 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-variant text-light-on-surface border-4 border-deep-navy rounded-lg p-gutter-lg comic-shadow-lg comic-card-hover transition-transform duration-state-change ease-state-change flex flex-col gap-gutter-md">
+              <div class="w-full h-44 bg-light-surface border-2 border-deep-navy rounded-md overflow-hidden flex items-center justify-center">
+                <img src="/assets/icon-mystery-box.svg" alt="Ikon 3D Mystery Box kuning bercahaya dengan tanda tanya besar" class="w-full h-full object-contain p-2">
+              </div>
+              <header class="flex items-center justify-between gap-2">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg font-bold uppercase text-deep-navy">MYSTERY BOX FAKTA</h3>
+                <span class="bg-comic-yellow text-deep-navy border-2 border-deep-navy rounded-full px-2.5 py-0.5 font-label text-label-sm font-bold shrink-0">KUIS</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Jawab kuis pilihan ganda setiap menemukan kotak.
+              </p>
+            </article>
+
+            <!-- Feature Card 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-variant text-light-on-surface border-4 border-deep-navy rounded-lg p-gutter-lg comic-shadow-lg comic-card-hover transition-transform duration-state-change ease-state-change flex flex-col gap-gutter-md">
+              <div class="w-full h-44 bg-light-surface border-2 border-deep-navy rounded-md overflow-hidden flex items-center justify-center">
+                <img src="/assets/icon-badge-brain.svg" alt="Ikon 3D lencana bintang dan otak bercahaya gaya komik" class="w-full h-full object-contain p-2">
+              </div>
+              <header class="flex items-center justify-between gap-2">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg font-bold uppercase text-deep-navy">BELAJAR &amp; REFLEKSI</h3>
+                <span class="bg-light-tertiary text-light-on-tertiary border-2 border-deep-navy rounded-full px-2.5 py-0.5 font-label text-label-sm font-bold shrink-0">BK</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Jawabanmu menjadi bahan pendampingan BK.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BENEFITS SECTION -->
+      <section id="manfaat" class="py-gutter-xl md:py-section bg-light-surface halftone-light border-b-4 border-deep-navy">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="text-center max-w-2xl mx-auto mb-gutter-xl">
+            <span class="inline-block bg-light-tertiary text-light-on-tertiary border-2 border-deep-navy rounded-md px-3 py-1 font-label text-label-sm font-bold uppercase tracking-wider comic-shadow mb-gutter-sm">
+              LET&#39;S LEARN TOGETHER
+            </span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-deep-navy text-balance mb-gutter-sm">
+              APA YANG AKAN KAMU DAPATKAN?
+            </h2>
+            <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant text-pretty">
+              Lebih dari sekadar permainan. Ini adalah ruang latihan untuk mengambil keputusan yang baik di dunia digital.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Benefit Card 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-variant text-light-on-surface border-4 border-deep-navy rounded-lg p-gutter-lg comic-shadow-lg comic-card-hover transition-transform duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-full h-44 bg-light-primary-container border-2 border-deep-navy rounded-md overflow-hidden flex items-center justify-center p-2">
+                  <img src="/assets/icon-privacy-lock.svg" alt="Ikon 3D gembok emas dan perisai keamanan" class="w-full h-full object-contain rounded-sm">
+                </div>
+                <header>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg font-bold uppercase text-deep-navy">JAGA PRIVASI</h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Kenali data pribadi dan cara melindungi akunmu.
+                </p>
+              </div>
+              <footer class="flex justify-end pt-2">
+                <!-- COMPONENT: button-icon -->
+                <a href="#daftar" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Mulai misi Jaga Privasi" class="inline-flex items-center justify-center w-10 h-10 bg-comic-yellow text-on-comic-yellow border-2 border-deep-navy rounded-full comic-shadow comic-shadow-hover transition-transform duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Benefit Card 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-variant text-light-on-surface border-4 border-deep-navy rounded-lg p-gutter-lg comic-shadow-lg comic-card-hover transition-transform duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-full h-44 bg-light-secondary-container border-2 border-deep-navy rounded-md overflow-hidden flex items-center justify-center p-2">
+                  <img src="/assets/icon-friend-heart.svg" alt="Ikon 3D hati merah-kuning ramah dengan efek komik" class="w-full h-full object-contain rounded-sm">
+                </div>
+                <header>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg font-bold uppercase text-deep-navy">JADI TEMAN YANG BAIK</h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Bangun empati dan hentikan perilaku cyberbullying.
+                </p>
+              </div>
+              <footer class="flex justify-end pt-2">
+                <!-- COMPONENT: button-icon -->
+                <a href="#daftar" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Mulai misi Jadi Teman Yang Baik" class="inline-flex items-center justify-center w-10 h-10 bg-comic-yellow text-on-comic-yellow border-2 border-deep-navy rounded-full comic-shadow comic-shadow-hover transition-transform duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Benefit Card 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-variant text-light-on-surface border-4 border-deep-navy rounded-lg p-gutter-lg comic-shadow-lg comic-card-hover transition-transform duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-full h-44 bg-cyan-accent/25 border-2 border-deep-navy rounded-md overflow-hidden flex items-center justify-center p-2">
+                  <img src="/assets/icon-think-idea.svg" alt="Ikon 3D lampu ide kuning dan kaca pembesar cyan" class="w-full h-full object-contain rounded-sm">
+                </div>
+                <header>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg font-bold uppercase text-deep-navy">PIKIR SEBELUM KLIK</h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Periksa informasi dan pahami jejak digital.
+                </p>
+              </div>
+              <footer class="flex justify-end pt-2">
+                <!-- COMPONENT: button-icon -->
+                <a href="#daftar" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Mulai misi Pikir Sebelum Klik" class="inline-flex items-center justify-center w-10 h-10 bg-comic-yellow text-on-comic-yellow border-2 border-deep-navy rounded-full comic-shadow comic-shadow-hover transition-transform duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_outward</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW TO PLAY SECTION -->
+      <section id="cara-bermain" class="py-12 md:py-16 bg-deep-navy text-light-on-primary border-b-4 border-deep-navy halftone-blue">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div>
+              <span class="inline-block bg-cyan-accent text-deep-navy border-2 border-deep-navy rounded-md px-3 py-1 font-label text-label-sm font-bold uppercase tracking-wider comic-shadow mb-gutter-sm">
+                LET THE GAME BEGIN
+              </span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-primary">
+                HOW IT <span class="text-comic-yellow italic">WORKS?</span>
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-light-primary-container max-w-md text-pretty">
+              Ikuti langkah sederhana ini sebelum memasuki dunia Cyber Smart.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Step 01 -->
+            <article class="bg-light-surface-variant text-deep-navy border-4 border-deep-navy rounded-lg p-gutter-lg comic-shadow-yellow flex items-start gap-gutter-md">
+              <div class="shrink-0 relative">
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center w-14 h-14 bg-comic-yellow text-on-comic-yellow border-4 border-deep-navy rounded-lg comic-shadow -rotate-3">
+                  <span class="font-headline text-headline-md font-bold">01</span>
+                </span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-title-lg font-bold uppercase text-deep-navy">IDENTITAS</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Masukkan nama dan jenjang kelas agar hasil refleksimu tercatat.
+                </p>
+              </div>
+            </article>
+
+            <!-- Step 02 -->
+            <article class="bg-light-surface-variant text-deep-navy border-4 border-deep-navy rounded-lg p-gutter-lg comic-shadow-yellow flex items-start gap-gutter-md">
+              <div class="shrink-0 relative">
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center w-14 h-14 bg-comic-yellow text-on-comic-yellow border-4 border-deep-navy rounded-lg comic-shadow rotate-3">
+                  <span class="font-headline text-headline-md font-bold">02</span>
+                </span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-title-lg font-bold uppercase text-deep-navy">AKTIFKAN KAMERA</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Izinkan akses webcam dan pastikan satu tangan terlihat jelas di layar.
+                </p>
+              </div>
+            </article>
+
+            <!-- Step 03 -->
+            <article class="bg-light-surface-variant text-deep-navy border-4 border-deep-navy rounded-lg p-gutter-lg comic-shadow-yellow flex items-start gap-gutter-md">
+              <div class="shrink-0 relative">
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center w-14 h-14 bg-comic-yellow text-on-comic-yellow border-4 border-deep-navy rounded-lg comic-shadow -rotate-3">
+                  <span class="font-headline text-headline-md font-bold">03</span>
+                </span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-title-lg font-bold uppercase text-deep-navy">HINDARI &amp; KUMPULKAN</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Geser telapak ke kiri/kanan, angkat telapak untuk lompat, dan turunkan telapak untuk slide.
+                </p>
+              </div>
+            </article>
+
+            <!-- Step 04 -->
+            <article class="bg-light-surface-variant text-deep-navy border-4 border-deep-navy rounded-lg p-gutter-lg comic-shadow-yellow flex items-start gap-gutter-md">
+              <div class="shrink-0 relative">
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center w-14 h-14 bg-comic-yellow text-on-comic-yellow border-4 border-deep-navy rounded-lg comic-shadow rotate-3">
+                  <span class="font-headline text-headline-md font-bold">04</span>
+                </span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-title-lg font-bold uppercase text-deep-navy">JAWAB &amp; KIRIM</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Jawab pertanyaan saat Mystery Box terbuka, lihat hasil, lalu isi refleksi.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLAYER REGISTRATION SECTION -->
+      <section id="daftar" class="py-gutter-xl md:py-section bg-light-primary halftone-dark">
+        <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="bg-light-surface text-deep-navy border-4 border-deep-navy rounded-xl p-gutter-lg md:p-gutter-xl comic-shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <!-- Left: Title & Cheering Mascot -->
+            <div class="lg:col-span-5 flex flex-col items-start gap-gutter-md">
+              <span class="inline-block bg-comic-yellow text-deep-navy border-2 border-deep-navy rounded-md px-3 py-1 font-label text-label-sm font-bold uppercase tracking-wider comic-shadow">
+                READY PLAYER?
+              </span>
+
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-deep-navy text-balance">
+                SAATNYA JADI <span class="text-light-primary">CYBER SMART!</span>
+              </h2>
+
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Siapkan kamera, pastikan pencahayaan cukup, lalu mulai petualanganmu.
+              </p>
+
+              <div class="w-44 h-44 bg-light-surface-variant border-4 border-deep-navy rounded-xl p-2 comic-shadow self-center lg:self-start">
+                <img src="/assets/register-students-cheer.svg" alt="Dua siswa sekolah Cyber Smart bersorak menyemangati pemain" class="w-full h-full object-cover rounded-lg">
+              </div>
+            </div>
+
+            <!-- Right: Registration Form -->
+            <div class="lg:col-span-7 bg-light-surface-variant border-4 border-deep-navy rounded-lg p-gutter-lg comic-shadow-lg">
+              <form id="playerForm" class="flex flex-col gap-gutter-md">
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg font-bold text-deep-navy">Nama pemain</span>
+                  <input id="playerName" name="playerName" maxlength="80" type="text" required placeholder="Masukkan nama lengkap" class="w-full bg-light-surface-variant text-deep-navy font-body text-body-md border-2 border-deep-navy rounded-md px-4 py-3 placeholder:text-light-on-surface-variant/60 focus:border-electric-blue focus:ring-2 focus:ring-comic-yellow focus:outline-none">
+                </label>
+
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg font-bold text-deep-navy">Asal sekolah <span class="text-light-on-surface-variant font-normal">(opsional)</span></span>
+                  <input id="schoolName" name="schoolName" type="text" placeholder="Nama sekolah" class="w-full bg-light-surface-variant text-deep-navy font-body text-body-md border-2 border-deep-navy rounded-md px-4 py-3 placeholder:text-light-on-surface-variant/60 focus:border-electric-blue focus:ring-2 focus:ring-comic-yellow focus:outline-none">
+                </label>
+
+                <!-- Jenjang / Kelas Select -->
+                <label class="flex flex-col gap-1.5 w-full">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg font-bold text-deep-navy">Jenjang / kelas</span>
+                  <select id="grade" name="grade" required class="w-full bg-light-surface-variant text-deep-navy font-body text-body-md border-2 border-deep-navy rounded-md px-4 py-3 focus:border-electric-blue focus:ring-2 focus:ring-comic-yellow focus:outline-none">
+                    <option value="">Pilih kelas</option>
+                    <option>SMP 7</option>
+                    <option>SMP 8</option>
+                    <option>SMP 9</option>
+                    <option>SMA 10</option>
+                    <option>SMA 11</option>
+                    <option>SMA 12</option>
+                  </select>
+                </label>
+
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-comic-yellow text-on-comic-yellow font-label border-2 border-deep-navy rounded-md px-6 py-3.5 comic-shadow comic-shadow-hover transition-transform duration-state-change ease-state-change uppercase tracking-wide mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+                  <span data-design-text-token="label-lg" class="text-label-lg font-bold">MASUK KE GAME →</span>
+                </button>
+
+                <p class="font-body text-label-sm text-light-on-surface-variant text-center font-normal text-balance">
+                  Data jawaban digunakan untuk kegiatan edukasi dan pendampingan BK.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-deep-navy text-light-on-primary border-t-4 border-deep-navy halftone-dark">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg pb-gutter-lg border-b-2 border-electric-blue/40">
+          <!-- Brand -->
+          <div class="flex items-center gap-gutter-sm">
+            <img class="brand-logo" src="/favicon.svg" alt="Cyber Smart Run" width="40" height="40">
+            <div>
+              <p class="font-headline text-title-lg uppercase">CYBER SMART <span class="gt-run">RUN</span></p>
+              <p class="font-label text-label-sm text-comic-yellow italic">Stay Smart Online!</p>
+            </div>
+          </div>
+
+          <!-- Center Tagline -->
+          <div class="max-w-md">
+            <p class="font-headline text-label-lg uppercase text-light-on-primary">CYBER SMART – BIJAK BERMEDIA SOSIAL</p>
+            <p class="font-body text-body-md text-light-primary-container">Game edukasi interaktif untuk membangun kebiasaan digital yang sehat.</p>
+          </div>
+
+          <!-- Portal Link -->
+          <a href="/admin" class="inline-flex items-center gap-1.5 font-label text-label-lg text-comic-yellow hover:underline">
+            <span>Portal Admin BK ↗</span>
+          </a>
+        </div>
+
+        <div class="pt-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-label-sm text-light-primary-container">
+          <p class="font-body">Copyright © 2026 Cyber Smart Project.</p>
+          <p class="font-label text-comic-yellow">COMIC BOOK CITY EDITION</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    var menuBtn = document.getElementById('mobile-menu-btn');
+    var mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      });
+    }
+  </script>
+  <script src="/js/popup.js"></script>
   <script src="/js/home.js"></script>
 </body>
 </html>

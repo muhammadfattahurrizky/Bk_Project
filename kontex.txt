@@ -1,0 +1,43 @@
+# PROJECT CONTEXT — CYBER SMART RUN (3D THREE.JS & INTERACTIVE GAMEPLAY)
+
+## 1. Gambaran Proyek & Fokus Tahap Ini
+- Nama proyek: **Cyber Smart Run** (`cyber-smart-bijak-bermedia-sosial`), game edukasi *endless runner* bertema literasi dan keamanan bermedia sosial untuk siswa serta pemantauan pendamping BK.
+- Fokus pengembangan saat ini: Membangun tampilan 3D dan *gameplay* interaktif menggunakan **Three.js** di atas arsitektur web yang sudah berjalan, dengan mengacu pada *image* acuan visual aset yang sudah disiapkan.
+- Gaya visual & palet warna komik/arcade:
+  - Deep-Navy: `#101B35`
+  - Electric-Blue: `#1677FF`
+  - Golden-Yellow: `#FFD52A`
+  - Cream-White: `#FFF8E8`
+
+## 2. Arsitektur Teknis & Konfigurasi Aktif
+- Backend & Database: Node.js + Express (`server.js`), `src/database.js`, dan `package.json` menggunakan dual-mode storage **PostgreSQL (Neon)** via `pg` (dengan *fallback* ke JSON lokal bila `DATABASE_URL` belum ada).
+- Tabel database: `questions` (12 soal bawaan otomatis di-*seed*), `submissions`, dan `answers`. Akun admin dibaca dari *environment variables* (`ADMIN_USERNAME`, `ADMIN_PASSWORD`, `SESSION_SECRET`, dll.).
+- Integrasi Three.js tanpa *bundler* rumit:
+  - `three` terpasang via `npm install three`.
+  - Static route di `server.js`: `/vendor/three` mengarah ke `node_modules/three/build` dan `/vendor/three/jsm` ke `node_modules/three/examples/jsm`.
+  - Di `public/game.html`, gunakan `<script type="importmap">` sebelum `<script type="module" src="/js/main.js">` (atau *entry module* yang dipakai).
+
+## 3. Struktur Folder & Modul Game 3D (`public/`)
+- `public/assets/` — Potongan `.png` dari referensi grid/kolase atau aset visual pendukung.
+- `public/js/main.js` — Inisialisasi `scene`, kamera, `renderer`, *resize handler*, dan *game loop* utama.
+- `public/js/arena/track.js` — Lintasan 3 jalur + marka bergerak/*scrolling*.
+- `public/js/arena/buildings.js` — Variasi gedung & properti pinggir jalan + *recycling* objek.
+- `public/js/entities/coin.js` — Koin / bintang 3D (geometri, rotasi, animasi melayang, *hit-box*).
+- `public/js/entities/questionBox.js` — Kotak pertanyaan (`?`) 3D + animasi + *trigger* kuis.
+- `public/js/entities/obstacles.js` — *Barricade*, peti kayu, tong, *cone*, *ramp* + *hit-box*.
+- `public/js/entities/player.js` — Karakter / penanda pemain + gerak kiri/kanan/lompat/*slide*.
+- `public/js/ui/hud.js` — *Update* timer, bintang, koin, jumlah kotak `?`, nyawa, dan tombol.
+
+## 4. Aturan Integrasi & Kompatibilitas
+- Gunakan ES Modules (`import` / `export`) secara konsisten antar file di `public/js/` dengan `import * as THREE from 'three'`.
+- Pastikan *gameplay* 3D tetap terhubung ke alur aplikasi yang sudah ada:
+  - *Trigger* kotak pertanyaan (`?`) membuka/menjalankan alur kuis (`TANTANGAN DIGITAL`) dan mengambil data soal dari `/api/questions`.
+  - Akhir sesi / pengiriman hasil dan refleksi tetap mengirim data ke `/api/submissions` agar tersimpan di database.
+  - Pertahankan kompatibilitas kontrol yang ada (keyboard/sentuh serta kontrol gerakan tangan via kamera jika aktif di *game*).
+- Sesuaikan API Three.js dengan versi `three` yang terpasang di `package.json`, serta pastikan pembersihan/daur ulang geometri/material berjalan rapi saat *reset* sesi agar tidak bocor memori.
+- Referensi visual aset 3D akan dilampirkan langsung berupa *image* acuan—ikuti proporsi, *mood*, dan palet warna acuan tersebut secara konsisten di seluruh modul.
+
+## 5. Instruksi Kerja Saat Menulis Kode
+- Berikan kode yang modular, bersih, dan langsung dapat ditempatkan ke file yang sesuai di `public/js/...`.
+- Jika mengubah `public/game.html` atau `server.js`, jelaskan titik perubahannya secara ringkas agar tidak merusak rute atau fitur yang sudah berjalan.
+- Prioritaskan kejelasan *hit-box*, kelancaran *frame rate* (60 fps target), dan keterbacaan visual 3D di lintasan 3 jalur.

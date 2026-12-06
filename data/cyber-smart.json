@@ -1,0 +1,165 @@
+{
+  "questions": [
+    {
+      "id": 101,
+      "prompt": "Melihat teman melakukan sesuatu yang membuat kesal, muncul keinginan untuk menyindirnya melalui media sosial. Apa yang sebaiknya dilakukan?",
+      "category": "Mengendalikan Emosi",
+      "options": [
+        "Membuat postingan sindiran agar teman tersebut mengetahui rasa kesal.",
+        "Menahan diri dan menyampaikan perasaan secara langsung dengan baik.",
+        "Mengunggah status sindiran agar teman-teman lain ikut mengetahui masalahnya."
+      ],
+      "correct_option": "B",
+      "explanation": "Menahan diri dan menyampaikan perasaan secara langsung dengan baik merupakan tindakan yang tepat. Membuat postingan sindiran di media sosial dapat memperkeruh masalah, menimbulkan kesalahpahaman, bahkan menyakiti perasaan orang lain. Jika ada sesuatu yang mengganggu, sebaiknya komunikasikan secara baik-baik tanpa melibatkan orang lain di media sosial.",
+      "motivation": "Kendalikan emosi sebelum mengetik, karena satu unggahan bisa berdampak panjang."
+    },
+    {
+      "id": 102,
+      "prompt": "Kamu memiliki foto atau video teman yang memalukan. Kamu merasa konten tersebut lucu dan ingin mengunggahnya ke media sosial sebagai bahan lelucon. Apa yang sebaiknya kamu lakukan?",
+      "category": "Privasi Teman",
+      "options": [
+        "Tetap mengunggah foto atau video tersebut karena hanya sekadar bercanda.",
+        "Mengunggahnya ke grup pertemanan saja agar tidak diketahui banyak orang.",
+        "Tidak mengunggahnya karena dapat mempermalukan teman dan melanggar privasinya."
+      ],
+      "correct_option": "C",
+      "explanation": "Mengunggah foto atau video yang mempermalukan teman tanpa izin bukanlah bentuk candaan yang tepat. Meskipun tujuannya hanya bercanda, konten tersebut bisa membuat teman merasa malu, tersinggung, bahkan menjadi korban cyberbullying. Sebaiknya hargai privasi orang lain dengan meminta izin sebelum membagikan foto atau video mereka.",
+      "motivation": "Menghargai privasi teman adalah tanda kedewasaan di ruang digital."
+    },
+    {
+      "id": 103,
+      "prompt": "Ketika kamu melihat unggahan teman yang pendapatnya berbeda dengan pendapatmu, kamu merasa tidak setuju dan ingin memberikan komentar. Apa yang sebaiknya kamu lakukan?",
+      "category": "Etika Berkomentar",
+      "options": [
+        "Menuliskan komentar kasar agar teman tersebut menyadari bahwa pendapatnya salah.",
+        "Menyampaikan ketidaksetujuan dengan bahasa yang sopan tanpa menghina atau merendahkan.",
+        "Mengajak teman lain untuk ikut berkomentar negatif agar pendapatmu didukung banyak orang."
+      ],
+      "correct_option": "B",
+      "explanation": "Menyampaikan pendapat dengan bahasa yang sopan merupakan bentuk etika dalam menggunakan media sosial. Setiap orang memiliki hak untuk menyampaikan pendapat, tetapi perbedaan pandangan sebaiknya disikapi dengan saling menghargai. Komentar kasar, hinaan, atau ajakan untuk menyerang seseorang dapat menimbulkan konflik dan termasuk perilaku yang tidak baik di ruang digital. Oleh karena itu, sebelum berkomentar, pikirkan terlebih dahulu apakah perkataan kita dapat menyakiti orang lain.",
+      "motivation": "Berbeda pendapat itu wajar, tetap sopan agar diskusi tetap sehat."
+    },
+    {
+      "id": 104,
+      "prompt": "Kamu menerima pesan melalui Instagram dari akun yang mengaku sebagai pihak resmi sebuah aplikasi. Akun tersebut mengatakan bahwa kamu mendapatkan hadiah dan meminta kode OTP serta kata sandi untuk mencairkannya. Apa yang sebaiknya kamu lakukan?",
+      "category": "Keamanan Data Pribadi",
+      "options": [
+        "Memberikan kode OTP dan kata sandi karena hadiah tersebut terlihat menarik.",
+        "Mengirimkan kode OTP saja karena kata sandi akun tidak perlu diberikan.",
+        "Tidak memberikan kode OTP maupun kata sandi dan memeriksa kebenaran informasi melalui saluran resmi aplikasi."
+      ],
+      "correct_option": "C",
+      "explanation": "Kode OTP dan kata sandi merupakan informasi pribadi yang harus dijaga kerahasiaannya. Memberikan informasi tersebut kepada orang lain dapat menyebabkan akun diambil alih atau disalahgunakan. Pesan yang menawarkan hadiah belum tentu benar dan bisa menjadi cara pelaku melakukan penipuan atau phishing. Oleh karena itu, jangan pernah membagikan kode OTP dan kata sandi, serta selalu periksa informasi melalui saluran resmi.",
+      "motivation": "Jaga OTP dan kata sandi seperti menjaga kunci rumah sendiri."
+    },
+    {
+      "id": 105,
+      "prompt": "Setelah selesai mengerjakan tugas, kamu merasa lelah dan ingin membuka media sosial \"sebentar saja\". Tanpa sadar, kamu sudah menghabiskan waktu berjam-jam dan tugas berikutnya menjadi tertunda. Apa yang sebaiknya kamu lakukan?",
+      "category": "Manajemen Waktu",
+      "options": [
+        "Terus menggulir media sosial karena sudah terlanjur menghabiskan banyak waktu.",
+        "Menetapkan batas waktu penggunaan media sosial dan menyalakan pengingat atau timer.",
+        "Menyalahkan aplikasi media sosial karena membuat waktu terbuang."
+      ],
+      "correct_option": "B",
+      "explanation": "Menetapkan batas waktu dan menggunakan pengingat membantu mengontrol durasi bermain media sosial agar tidak mengganggu kewajiban utama. Mengatur waktu secara sadar membuat penggunaan media sosial tetap seimbang dengan belajar dan istirahat.",
+      "motivation": "Kamu yang memegang kendali atas waktumu, bukan layar ponselmu."
+    },
+    {
+      "id": 106,
+      "prompt": "Kamu melihat kabar mengejutkan di media sosial tentang kejadian di sekolah yang belum jelas kebenarannya. Banyak teman langsung membagikan ulang kabar tersebut. Apa yang sebaiknya kamu lakukan?",
+      "category": "Literasi Informasi & Hoaks",
+      "options": [
+        "Langsung membagikan ulang agar tidak ketinggalan informasi terbaru.",
+        "Memeriksa kebenaran informasi dari sumber terpercaya sebelum ikut menyebarkannya.",
+        "Ikut membuat spekulasi di kolom komentar agar semakin ramai."
+      ],
+      "correct_option": "B",
+      "explanation": "Memverifikasi informasi sebelum membagikan sangat penting agar kita tidak ikut menyebarkan hoaks yang dapat meresahkan banyak orang. Pastikan kabar berasal dari sumber resmi atau dapat dipertanggungjawabkan.",
+      "motivation": "Saring sebelum sharing agar ruang digital tetap jernih."
+    },
+    {
+      "id": 107,
+      "prompt": "Ada seorang teman sekelas yang sering diejek atau dijadikan bahan candaan buruk di grup chat hingga ia jarang berbicara. Apa yang sebaiknya kamu lakukan?",
+      "category": "Empati & Anti-Bullying",
+      "options": [
+        "Ikut menertawakan agar dianggap kompak oleh anggota grup.",
+        "Diam saja karena merasa bukan urusan pribadi.",
+        "Menegur dengan baik agar ejekan dihentikan dan menanyakan kabar teman tersebut secara pribadi."
+      ],
+      "correct_option": "C",
+      "explanation": "Menunjukkan empati dan menolak perundungan di ruang digital membantu menciptakan lingkungan yang aman bagi semua orang. Dukungan kecil kepada teman yang terdampak dapat sangat berarti.",
+      "motivation": "Satu sikap peduli bisa menghentikan luka yang tidak terlihat."
+    },
+    {
+      "id": 108,
+      "prompt": "Kamu ingin mengunggah foto kegiatan bersama teman-teman. Salah satu teman terlihat kurang nyaman dengan pose fotonya. Apa yang sebaiknya kamu lakukan?",
+      "category": "Persetujuan & Privasi",
+      "options": [
+        "Tetap mengunggahnya karena mayoritas teman setuju.",
+        "Menanyakan persetujuannya terlebih dahulu atau memilih foto lain yang semua merasa nyaman.",
+        "Mengunggahnya lalu menandai namanya tanpa memberi tahu."
+      ],
+      "correct_option": "B",
+      "explanation": "Persetujuan bersama penting dalam membagikan foto yang melibatkan orang lain. Menghargai kenyamanan teman menjaga hubungan pertemanan tetap saling percaya.",
+      "motivation": "Kenyamanan bersama lebih penting daripada sekadar mengejar unggahan."
+    },
+    {
+      "id": 109,
+      "prompt": "Akun media sosialmu tiba-tiba mengeluarkan notifikasi login dari perangkat yang tidak dikenal. Apa langkah pertama yang sebaiknya kamu lakukan?",
+      "category": "Keamanan Akun",
+      "options": [
+        "Mengabaikannya selama akun masih bisa dibuka.",
+        "Segera mengganti kata sandi, mengaktifkan autentikasi dua faktor (2FA), dan memeriksa sesi aktif.",
+        "Menghapus aplikasi selamanya tanpa mengamankan akun."
+      ],
+      "correct_option": "B",
+      "explanation": "Mengganti kata sandi dengan kombinasi kuat, mengaktifkan 2FA, dan mengakhiri sesi mencurigakan adalah langkah cepat untuk mengamankan akun dari peretasan.",
+      "motivation": "Bertindak cepat mengamankan akun menyelamatkan data dan reputasimu."
+    },
+    {
+      "id": 110,
+      "prompt": "Saat membandingkan kehidupan sehari-harimu dengan unggahan liburan atau pencapaian orang lain di media sosial, kamu merasa kurang percaya diri. Apa yang sebaiknya kamu lakukan?",
+      "category": "Kesehatan Mental Digital",
+      "options": [
+        "Membandingkan diri terus-menerus agar merasa tertekan.",
+        "Mengingat bahwa media sosial sering menampilkan sisi terbaik yang dikurasi, lalu fokus pada proses dan kesehatan dirimu sendiri.",
+        "Membalas dengan unggahan berlebihan agar terlihat lebih hebat."
+      ],
+      "correct_option": "B",
+      "explanation": "Unggahan di media sosial tidak selalu menggambarkan kenyataan utuh seseorang. Menjaga kesehatan mental berarti fokus pada perkembangan diri sendiri dan mengambil jeda saat diperlukan.",
+      "motivation": "Nilai dirimu tidak ditentukan oleh sorotan layar orang lain."
+    },
+    {
+      "id": 111,
+      "prompt": "Kamu menemukan tautan unduhan aplikasi atau file gratis yang menjanjikan fitur premium di kolom komentar video. Apa yang sebaiknya kamu lakukan?",
+      "category": "Keamanan Digital",
+      "options": [
+        "Langsung mengunduh dan menjalankannya di perangkat utama.",
+        "Menghindari tautan tidak resmi yang berisiko mengandung malware atau pencurian data.",
+        "Membagikannya ke banyak teman untuk dicoba bersama."
+      ],
+      "correct_option": "B",
+      "explanation": "Tautan atau file dari sumber tidak resmi sering dimanfaatkan untuk menyebarkan program berbahaya atau mencuri informasi pribadi. Gunakan toko aplikasi atau situs resmi.",
+      "motivation": "Waspada pada yang serba instan agar perangkat dan datamu tetap aman."
+    },
+    {
+      "id": 112,
+      "prompt": "Ketika terjadi diskusi panas di kolom komentar sebuah isu, emosi mulai terpancing dan ingin membalas dengan sarkasme. Apa yang sebaiknya kamu lakukan?",
+      "category": "Regulasi Diri",
+      "options": [
+        "Mengetik balasan panjang saat sedang emosi.",
+        "Menarik napas sejenak, menutup komentar, atau menunda menanggapi sampai emosi mereda.",
+        "Menantang debat terbuka agar terlihat menang."
+      ],
+      "correct_option": "B",
+      "explanation": "Memberi jeda saat emosi memuncak mencegah ucapan impulsif yang bisa memperburuk keadaan. Menenangkan diri terlebih dahulu membuat respons lebih bijak.",
+      "motivation": "Jeda sejenak sering kali menyelamatkan banyak hal."
+    }
+  ],
+  "submissions": [],
+  "answers": [],
+  "nextQuestionId": 113,
+  "nextSubmissionId": 1,
+  "nextAnswerId": 1
+}

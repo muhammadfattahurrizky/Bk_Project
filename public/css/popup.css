@@ -1,0 +1,40 @@
+/* Cyber Smart Run — Comic Popup */
+html.csr-popup-lock,html.csr-popup-lock body{overflow:hidden!important}
+.csr-popup-root{--navy:#101B35;--blue:#1677FF;--yellow:#FFD52A;--cyan:#24D8E8;--cream:#FFF8E8;--red:#E5352B;position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Rubik,Nunito,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.csr-popup-backdrop{position:absolute;inset:0;background:rgba(16,27,53,.72);background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.5px);background-size:14px 14px;opacity:0;transition:opacity .18s ease}
+.csr-popup{--accent:var(--blue);--accent-ink:#fff;position:relative;width:min(440px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--cream);color:var(--navy);border:4px solid var(--navy);border-radius:20px;box-shadow:8px 8px 0 var(--navy);padding:56px 24px 24px;text-align:center;opacity:0;transform:scale(.92) translateY(8px);transition:opacity .18s ease,transform .18s cubic-bezier(.2,.9,.3,1.2);outline:none}
+.csr-popup::before{content:"";position:absolute;inset:0 0 auto 0;height:44px;background:var(--accent);background-image:radial-gradient(rgba(255,255,255,.28) 1.5px,transparent 1.5px);background-size:10px 10px;border-bottom:4px solid var(--navy)}
+.csr-popup-root.is-open .csr-popup-backdrop{opacity:1}
+.csr-popup-root.is-open .csr-popup{opacity:1;transform:none}
+.csr-popup-root.is-closing .csr-popup{opacity:0;transform:scale(.96)}
+.csr-popup--success{--accent:var(--cyan);--accent-ink:var(--navy)}
+.csr-popup--error{--accent:var(--red)}
+.csr-popup--warning{--accent:var(--yellow);--accent-ink:var(--navy)}
+.csr-popup--info,.csr-popup--prompt{--accent:var(--blue)}
+.csr-popup--confirm{--accent:var(--yellow);--accent-ink:var(--navy)}
+.csr-popup--confirm.is-danger{--accent:var(--red);--accent-ink:#fff}
+.csr-popup__icon{position:relative;width:64px;height:64px;margin:-88px auto 12px;border-radius:50%;background:var(--accent);color:var(--accent-ink);border:4px solid var(--navy);box-shadow:3px 3px 0 var(--navy);display:grid;place-items:center;font:800 30px/1 "Bricolage Grotesque",Rubik,sans-serif}
+.csr-popup__close{position:absolute;top:6px;right:8px;width:32px;height:32px;display:grid;place-items:center;background:var(--cream);color:var(--navy);border:3px solid var(--navy);border-radius:8px;font:800 14px/1 Rubik,sans-serif;cursor:pointer;z-index:1}
+.csr-popup__close:hover{background:var(--yellow)}
+.csr-popup__title{margin:0 0 8px;font:800 24px/1.2 "Bricolage Grotesque",Rubik,sans-serif;color:var(--navy);letter-spacing:-.2px}
+.csr-popup__msg{margin:0;font-size:15px;line-height:1.55;font-weight:500;color:#2b3858;white-space:pre-line;overflow-wrap:anywhere}
+.csr-popup__field{margin-top:16px;text-align:left}
+.csr-popup__label{display:block;margin-bottom:6px;font:700 13px Rubik,sans-serif;color:var(--navy)}
+.csr-popup__input{width:100%;box-sizing:border-box;background:#fff;color:var(--navy);border:3px solid var(--navy);border-radius:10px;padding:10px 12px;font:500 15px Rubik,sans-serif;outline:none;resize:vertical}
+.csr-popup__input:focus{box-shadow:0 0 0 3px var(--cyan)}
+.csr-popup__input.is-invalid{border-color:var(--red)}
+.csr-popup__error{min-height:18px;margin:6px 0 0;font:700 12px Rubik,sans-serif;color:#B3261E}
+.csr-popup__actions{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.csr-btn{position:relative;min-width:118px;padding:11px 20px;border:3px solid var(--navy);border-radius:12px;font:800 14px/1.1 "Bricolage Grotesque",Rubik,sans-serif;letter-spacing:.3px;text-transform:uppercase;cursor:pointer;box-shadow:4px 4px 0 var(--navy);transition:transform .1s ease,box-shadow .1s ease}
+.csr-btn:hover:not(:disabled){transform:translate(-1px,-2px);box-shadow:6px 6px 0 var(--navy)}
+.csr-btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 var(--navy)}
+.csr-btn:focus-visible,.csr-popup__close:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.csr-btn:disabled{cursor:progress;opacity:.85}
+.csr-btn--primary{background:var(--yellow);color:var(--navy)}
+.csr-btn--danger{background:var(--red);color:#fff}
+.csr-btn--ghost{background:#fff;color:var(--navy)}
+.csr-btn.is-loading .csr-btn__label{visibility:hidden}
+.csr-btn.is-loading::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:csr-spin .7s linear infinite}
+@keyframes csr-spin{to{transform:rotate(360deg)}}
+@media(max-width:480px){.csr-popup{padding:56px 18px 20px}.csr-popup__title{font-size:21px}.csr-popup__actions{flex-direction:column-reverse}.csr-btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.csr-popup,.csr-popup-backdrop{transition:none}.csr-btn.is-loading::after{animation-duration:1.5s}}

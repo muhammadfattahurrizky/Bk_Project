@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><title>Preview Karakter — Cyber Smart Run</title>
+<style>
+html,body{margin:0;height:100%;background:#FBF8EE;font:700 12px/1.2 system-ui,sans-serif;color:#14142B;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh}
+#ui{position:fixed;left:8px;top:8px;background:#fffc;padding:6px 10px;border-radius:8px}
+.lb{position:fixed;font-size:11px;opacity:.7}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="ui">lightComp <input id="comp" type="range" min="0.3" max="1.2" step="0.02" value="0.66"> <span id="cv">0.66</span> · TAHAP a+b (blockout &amp; siluet)</div>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { buildCharacter, RIG } from '/js/entities/character.js';
+import { faceTexture } from '/js/entities/player.js';
+
+const H = 1.86, FOV = 20, DIST = (H / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * 1.12, CY = 0.93;
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.25;   // sama dengan game
+renderer.setClearColor(0xFBF8EE); renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xddeeff, 0x302033, 2.0));
+const sun = new THREE.DirectionalLight(0xffffff, 2.7); sun.position.set(-4, 10, 7); scene.add(sun);
+const pink = new THREE.PointLight(0xff4b9b, 30, 30); pink.position.set(5, 5, -14.7); scene.add(pink);
+const blue = new THREE.PointLight(0x36d9ff, 24, 28); blue.position.set(-5, 4, -22.7); scene.add(blue);
+
+const holder = { female: new THREE.Group(), male: new THREE.Group() };
+let rigs = {}, ds = { female: [], male: [] };
+function build(comp) {
+  for (const g of ['female', 'male']) {
+    if (rigs[g]) { holder[g].remove(rigs[g].cm); ds[g].forEach(o => o.dispose && o.dispose()); ds[g] = []; }
+    rigs[g] = buildCharacter(g, ds[g], { faceTexture, lightComp: comp }); holder[g].add(rigs[g].cm); scene.add(holder[g]);
+  }
+}
+const q = new URLSearchParams(location.search), comp0 = parseFloat(q.get('comp') || '0.66');
+document.getElementById('comp').value = comp0; document.getElementById('cv').textContent = comp0;
+build(comp0);
+document.getElementById('comp').oninput = e => { document.getElementById('cv').textContent = e.target.value; build(parseFloat(e.target.value)); };
+
+function pose(rig, name) {                             // rotasi X positif = ayun ke depan (-Z)
+  const set = (o, x, y = 0, z = 0) => o.rotation.set(x, y, z);
+  [rig.torso, rig.head, rig.hipL, rig.hipR, rig.kneeL, rig.kneeR, rig.ankleL, rig.ankleR, rig.shL, rig.shR, rig.elL, rig.elR, rig.wrL, rig.wrR, rig.pelvis].forEach(o => o.rotation.set(0, 0, 0));
+  rig.pelvis.position.y = RIG.HIP_Y - RIG.CM_Y; rig.cm.position.y = RIG.CM_Y; rig.face.visible = true;
+  if (name === 'idle') { set(rig.shL, 0, 0, -0.1); set(rig.shR, 0, 0, 0.1); set(rig.elL, 0.25); set(rig.elR, 0.25); }
+  if (name === 'run') {
+    rig.cm.position.y = RIG.CM_Y + 0.2;
+    set(rig.torso, -0.2); set(rig.head, 0.15);
+    set(rig.hipL, 1.0); set(rig.kneeL, -1.2); set(rig.ankleL, 0.2); set(rig.hipR, -0.5); set(rig.kneeR, -0.9); set(rig.ankleR, 0.5);
+    set(rig.shL, -0.9, 0, -0.1); set(rig.elL, 1.2); set(rig.shR, 1.0, 0, 0.1); set(rig.elR, 1.4);
+    rig.faceMat.map = rig.faces.open;
+  } else rig.faceMat.map = rig.faces.smile;
+}
+const cells = [   // [label, kamera(x,y,z), pose]  (karakter menghadap -Z)
+  ['DEPAN', [0, CY, -DIST], 'idle'], ['SAMPING KIRI', [-DIST, CY, 0], 'idle'], ['BELAKANG', [0, CY, DIST], 'idle'], ['LARI 3/4', [-DIST * 0.62, CY + 0.35, -DIST * 0.78], 'run']];
+const cam = new THREE.PerspectiveCamera(FOV, 1, 0.5, 100);
+
+function frame() {
+  const W = innerWidth, Hh = innerHeight;
+  renderer.setSize(W, Hh, false); renderer.setScissorTest(true);
+  const cw = W / 4, ch = Hh / 2;
+  ['female', 'male'].forEach((g, row) => {
+    holder.female.visible = g === 'female'; holder.male.visible = g === 'male';
+    cells.forEach(([label, p, pz], col) => {
+      pose(rigs[g], pz);
+      const x = col * cw, y = (1 - row) * ch;
+      renderer.setViewport(x, y, cw, ch); renderer.setScissor(x, y, cw, ch);
+      cam.aspect = cw / ch; cam.updateProjectionMatrix(); cam.position.set(p[0], p[1], p[2]); cam.lookAt(0, pz === 'run' ? CY + 0.1 : CY, 0);
+      renderer.render(scene, cam);
+    });
+  });
+  requestAnimationFrame(frame);
+}
+frame();
+</script></body></html>

@@ -1,0 +1,13 @@
+- Bentuk Karakter
+- keakuratan gerakkan tangan
+- design detail halaman
+- deploy
+- penyempurnaan logika game
+- arah obstacle kendaraan itu berlwanan bukan dari arah yang sama
+- dan perbanyak obstacle kendaraan yang berjalan
+- jangan ada obstacle kendaraan di track tengah yang diam, di track kanan dan kiri tidak apa-apa, perbanyak juga variasi kecepatan kendaraan ada yang ngebut sedang dan pelan
+- efek berlari khas comic book style 
+- animasi awal saat karakter baru pulang sekolah dari kelaur gerbang
+- fungsi coin
+- ukuran kendaraan lebih diperbesar
+- style navigasi di semua halaman samakan dekorasi tinggi ny dengan navigasi seperti di landing page

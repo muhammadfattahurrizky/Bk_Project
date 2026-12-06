@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KELOLA QUIZ — CYBER SMART RUN</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/popup.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'comic-yellow': '#FFD52A',
+        'on-comic-yellow': '#101B35',
+        'electric-blue': '#1677FF',
+        'comic-red': '#F04438',
+        'deep-navy': '#101B35',
+        'cyan-accent': '#24D8E8',
+        'light-cream': '#FFF8E8',
+        'arcade-blue': '#1478FF',
+        'arcade-navy': '#101638',
+        'arcade-red': '#F04444',
+        'arcade-yellow': '#FFD43B',
+        'arcade-light-blue': '#BCE6FF',
+        'arcade-black': '#151515',
+        'light-primary': '#0059C7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D9E2FF',
+        'light-on-primary-container': '#001A43',
+        'light-secondary': '#FFD52A',
+        'light-on-secondary': '#101B35',
+        'light-secondary-container': '#FFF0C7',
+        'light-on-secondary-container': '#231B00',
+        'light-tertiary': '#BA1A17',
+        'light-on-tertiary': '#FFFFFF',
+        'light-surface': '#FFF8E8',
+        'light-on-surface': '#101B35',
+        'light-surface-variant': '#FFFFFF',
+        'light-on-surface-variant': '#25304B',
+        'light-outline': '#101B35',
+        'dark-primary': '#528DFF',
+        'dark-on-primary': '#001A43',
+        'dark-surface': '#101B35',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#25304B',
+        'dark-on-surface-variant': '#DAE2FF',
+        'dark-outline': '#FFD52A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Rubik"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'arcade': ['"Archivo Black"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '800' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'arcade-display': ['54px', { lineHeight: '60px', letterSpacing: '0px', fontWeight: '400' }],
+        'arcade-display-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+        'arcade-heading': ['38px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'arcade-heading-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'arcade-body': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Rubik:ital,wght@0,400;0,500;0,700;1,700&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .comic-shadow { box-shadow: 4px 4px 0px #101B35; }
+    .comic-shadow-lg { box-shadow: 6px 6px 0px #101B35; }
+    .comic-shadow-hover:hover { transform: translate(-1px, -2px); box-shadow: 6px 6px 0px #101B35; }
+    .comic-shadow-hover:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #101B35; }
+    .halftone-dark {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+    }
+    .halftone-blue {
+      background-image: radial-gradient(rgba(16, 27, 53, 0.09) 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+    }
+  </style>
+</head>
+<body class="bg-light-primary-container text-deep-navy font-body antialiased selection:bg-comic-yellow selection:text-deep-navy">
+  <div class="min-h-screen flex flex-col halftone-blue">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-deep-navy text-light-on-primary border-b-4 border-comic-yellow halftone-dark">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 md:w-10 md:h-10 bg-comic-yellow text-on-comic-yellow border-2 border-deep-navy rounded-md font-headline text-title-lg md:text-headline-md shrink-0 comic-shadow -rotate-2">
+            C.
+          </span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-headline text-label-lg md:text-headline-md uppercase tracking-tight text-light-on-primary">
+              CYBER SMART <span class="text-comic-yellow italic">RUN</span>
+            </span>
+            <span class="inline-block bg-cyan-accent text-deep-navy border-2 border-deep-navy rounded-sm px-2.5 py-0.5 font-label text-label-sm font-bold uppercase -rotate-1">
+              KELOLA QUIZ
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <a href="/admin" class="inline-flex items-center gap-1.5 bg-light-surface-variant text-deep-navy border-2 border-deep-navy rounded-md px-3.5 py-2 font-label text-label-sm font-bold uppercase comic-shadow comic-shadow-hover transition-transform duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
+            <span>DASHBOARD</span>
+          </a>
+
+          <button id="new-question-btn" type="button" class="inline-flex items-center gap-1.5 bg-comic-yellow text-on-comic-yellow border-2 border-deep-navy rounded-md px-4 py-2 font-label text-label-sm font-bold uppercase comic-shadow comic-shadow-hover transition-transform duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add</span>
+            <span>SOAL BARU</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SPLIT-SCREEN MAIN CONTENT (55% LEFT / 45% RIGHT ON DESKTOP) -->
+    <main class="flex-1 py-gutter-lg md:py-gutter-xl px-gutter-md md:px-page-margin">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-gutter-lg items-start">
+
+        <!-- LEFT PANEL (55%): COMPACT SEARCHABLE QUIZ LIST -->
+        <section aria-label="Daftar soal kuis" class="bg-light-surface-variant border-4 border-deep-navy rounded-xl comic-shadow-lg overflow-hidden">
+          <div class="bg-deep-navy text-light-on-primary px-gutter-lg py-gutter-md border-b-4 border-deep-navy flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-title-lg text-comic-yellow" aria-hidden="true">list_alt</span>
+              <h1 class="font-headline text-title-lg uppercase tracking-tight">DAFTAR BANK SOAL</h1>
+            </div>
+            <span class="inline-block bg-comic-yellow text-on-comic-yellow border-2 border-deep-navy rounded-sm px-2.5 py-0.5 font-label text-label-sm font-bold uppercase tabular-nums rotate-1">
+              <span id="list-count">0</span> ITEM
+            </span>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="p-gutter-md border-b-4 border-deep-navy bg-light-primary-container/50">
+            <label for="split-search-input" class="sr-only">Cari ID atau pertanyaan</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-title-lg text-deep-navy absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+              <input id="split-search-input" type="search" placeholder="Cari ID soal (#Q01) atau kata kunci pertanyaan..." class="w-full bg-light-surface-variant text-deep-navy placeholder:text-light-on-surface-variant border-2 border-deep-navy rounded-md pl-11 pr-4 py-2 font-body text-body-md comic-shadow focus:outline-none focus:ring-2 focus:ring-electric-blue">
+            </div>
+          </div>
+
+          <p id="quota-note" class="px-gutter-md py-gutter-sm border-b-4 border-deep-navy bg-light-secondary-container font-label text-label-sm font-bold text-deep-navy" role="status">Memuat bank soal…</p>
+          <!-- Compact Table / List -->
+          <div id="quiz-list-container" class="divide-y-4 divide-deep-navy">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- RIGHT PANEL (45%): LIVE QUESTION EDITOR CALLOUT BOX -->
+        <aside aria-label="Panel editor soal kuis" class="relative bg-light-surface-variant border-4 border-deep-navy rounded-xl comic-shadow-lg overflow-hidden lg:sticky lg:top-24">
+          <!-- Callout Header -->
+          <div class="bg-comic-yellow text-on-comic-yellow border-b-4 border-deep-navy px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat_bubble</span>
+              <h2 class="font-headline text-title-lg uppercase tracking-tight">QUESTION EDITOR PANEL</h2>
+            </div>
+            <span id="editor-mode-badge" class="inline-block bg-deep-navy text-comic-yellow border-2 border-deep-navy rounded-sm px-2.5 py-0.5 font-label text-label-sm font-bold uppercase -rotate-2">
+              MEMUAT…
+            </span>
+          </div>
+
+          <!-- Editor Form -->
+          <form id="editor-form" class="p-gutter-lg flex flex-col gap-gutter-md">
+            <input type="hidden" id="editor-id" value="1">
+
+            <!-- Indikator -->
+            <div class="flex flex-col gap-1.5">
+              <label for="editor-category" class="font-label text-label-sm font-bold uppercase text-deep-navy">Indikator</label>
+              <select id="editor-category" name="indicator" class="bg-light-surface text-deep-navy border-2 border-deep-navy rounded-md px-3.5 py-2 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-electric-blue">
+                <option value="">-- Belum dipilih (pilih indikator soal) --</option>
+                <option value="Berpikir kritis sebelum menyebarkan informasi">Berpikir kritis sebelum menyebarkan informasi</option>
+                <option value="Tidak menyebarkan hoaks atau berita palsu">Tidak menyebarkan hoaks atau berita palsu</option>
+                <option value="Menggunakan bahasa yang baik dan sopan dalam berkomentar">Menggunakan bahasa yang baik dan sopan dalam berkomentar</option>
+                <option value="Menolak perundungan (cyberbullying) dan menghina">Menolak perundungan (cyberbullying) dan menghina</option>
+                <option value="Menjaga privasi dan kehormatan orang lain">Menjaga privasi dan kehormatan orang lain</option>
+                <option value="Menyadari dampak postingan terhadap orang lain">Menyadari dampak postingan terhadap orang lain</option>
+                <option value="Menghindari dan menolak konten negatif">Menghindari dan menolak konten negatif</option>
+                <option value="Menggunakan media sosial untuk tujuan positif">Menggunakan media sosial untuk tujuan positif</option>
+                <option value="Mengatur waktu penggunaan media sosial secara bijak">Mengatur waktu penggunaan media sosial secara bijak</option>
+              </select>
+            </div>
+            <!-- Question Text -->
+            <div class="flex flex-col gap-1.5">
+              <label for="editor-prompt" class="font-label text-label-sm font-bold uppercase text-deep-navy">Teks Pertanyaan</label>
+              <textarea id="editor-prompt" rows="3" required class="bg-light-surface text-deep-navy border-2 border-deep-navy rounded-md px-3.5 py-2.5 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-electric-blue"></textarea>
+            </div>
+
+            <!-- 3 Answer Option Inputs -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm font-bold uppercase text-deep-navy">3 Pilihan Jawaban</span>
+              <div class="grid grid-cols-1 gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 shrink-0 bg-deep-navy text-comic-yellow rounded-sm font-label text-label-sm font-bold flex items-center justify-center">A</span>
+                  <input id="editor-opt-a" type="text" required aria-label="Pilihan A" class="flex-1 bg-light-surface text-deep-navy border-2 border-deep-navy rounded-md px-3 py-1.5 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-electric-blue">
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 shrink-0 bg-deep-navy text-comic-yellow rounded-sm font-label text-label-sm font-bold flex items-center justify-center">B</span>
+                  <input id="editor-opt-b" type="text" required aria-label="Pilihan B" class="flex-1 bg-light-surface text-deep-navy border-2 border-deep-navy rounded-md px-3 py-1.5 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-electric-blue">
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 shrink-0 bg-deep-navy text-comic-yellow rounded-sm font-label text-label-sm font-bold flex items-center justify-center">C</span>
+                  <input id="editor-opt-c" type="text" required aria-label="Pilihan C" class="flex-1 bg-light-surface text-deep-navy border-2 border-deep-navy rounded-md px-3 py-1.5 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-electric-blue">
+                </div>
+              </div>
+            </div>
+
+            <!-- Radio/Pill Selector for Right Answer -->
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm font-bold uppercase text-deep-navy">Jawaban Benar</span>
+              <div class="grid grid-cols-3 gap-gutter-sm">
+                <label class="cursor-pointer">
+                  <input type="radio" name="rightAnswer" value="A" class="sr-only peer">
+                  <span class="block text-center py-2 border-2 border-deep-navy rounded-full font-label text-label-lg font-bold bg-light-surface text-deep-navy peer-checked:bg-comic-yellow peer-checked:text-on-comic-yellow peer-checked:comic-shadow">A</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="rightAnswer" value="B" class="sr-only peer" checked>
+                  <span class="block text-center py-2 border-2 border-deep-navy rounded-full font-label text-label-lg font-bold bg-light-surface text-deep-navy peer-checked:bg-comic-yellow peer-checked:text-on-comic-yellow peer-checked:comic-shadow">B</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="rightAnswer" value="C" class="sr-only peer">
+                  <span class="block text-center py-2 border-2 border-deep-navy rounded-full font-label text-label-lg font-bold bg-light-surface text-deep-navy peer-checked:bg-comic-yellow peer-checked:text-on-comic-yellow peer-checked:comic-shadow">C</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Explanation Field -->
+            <div class="flex flex-col gap-1.5">
+              <label for="editor-explanation" class="font-label text-label-sm font-bold uppercase text-deep-navy">Penjelasan Jawaban</label>
+              <textarea id="editor-explanation" rows="2" required class="bg-light-surface text-deep-navy border-2 border-deep-navy rounded-md px-3.5 py-2 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-electric-blue"></textarea>
+            </div>
+
+            <!-- Motivation -->
+            <div class="flex flex-col gap-1.5">
+              <label for="editor-motivation" class="font-label text-label-sm font-bold uppercase text-deep-navy">Pesan Motivasi <span class="normal-case font-normal">(opsional)</span></label>
+              <textarea id="editor-motivation" rows="2" class="bg-light-surface text-deep-navy border-2 border-deep-navy rounded-md px-3.5 py-2 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-electric-blue"></textarea>
+            </div>
+            <!-- Save Status Toast -->
+            <div id="editor-status" class="hidden bg-cyan-accent text-deep-navy border-2 border-deep-navy rounded-md px-3.5 py-2 font-label text-label-sm font-bold text-center" role="status">
+              Perubahan berhasil disimpan!
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-end gap-gutter-sm border-t-2 border-deep-navy pt-gutter-md">
+              <button id="cancel-edit-btn" type="button" class="bg-light-surface-variant text-deep-navy border-2 border-deep-navy rounded-md px-4 py-2.5 font-label text-label-sm font-bold uppercase comic-shadow comic-shadow-hover transition-transform duration-state-change">
+                BATAL
+              </button>
+              <button type="submit" class="inline-flex items-center gap-1.5 bg-comic-yellow text-on-comic-yellow border-2 border-deep-navy rounded-md px-5 py-2.5 font-label text-label-sm font-bold uppercase comic-shadow comic-shadow-hover transition-transform duration-state-change">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">save</span>
+                <span>SIMPAN PERUBAHAN</span>
+              </button>
+            </div>
+          </form>
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var select = document.getElementById('editor-category');
+      if (!select) return;
+      var INDICATORS = [
+        'Berpikir kritis sebelum menyebarkan informasi',
+        'Tidak menyebarkan hoaks atau berita palsu',
+        'Menggunakan bahasa yang baik dan sopan dalam berkomentar',
+        'Menolak perundungan (cyberbullying) dan menghina',
+        'Menjaga privasi dan kehormatan orang lain',
+        'Menyadari dampak postingan terhadap orang lain',
+        'Menghindari dan menolak konten negatif',
+        'Menggunakan media sosial untuk tujuan positif',
+        'Mengatur waktu penggunaan media sosial secara bijak'
+      ];
+      function syncSelect() {
+        var val = String(select.value || '').trim();
+        if (!val) return;
+        var exact = INDICATORS.some(function (item) { return item === val; });
+        if (!exact) {
+          select.value = '';
+        }
+      }
+      select.addEventListener('change', syncSelect);
+      setTimeout(syncSelect, 0);
+    })();
+  </script>
+  <script src="/js/popup.js"></script>
+  <script src="/js/admin-quiz.js"></script>
+
+</body></html>
